@@ -1,0 +1,326 @@
+{
+  "en": {
+    "title": "Network Layers & Protocols — 20 Questions",
+    "feedbackCorrect": "Correct.",
+    "intro": {
+      "title": "Network Layers & Protocols",
+      "introduction": "<p>20 questions on the OSI and TCP/IP layers, essential protocols and addressing. Answer each question, then check it. You need 70% to pass.</p>",
+      "startButtonText": "Start quiz"
+    },
+    "texts": {
+      "prevButton": "Previous question",
+      "nextButton": "Next question",
+      "finishButton": "Finish",
+      "submitButton": "Submit",
+      "textualProgress": "Question: @current of @total questions",
+      "jumpToQuestion": "Question %d of %total",
+      "questionLabel": "Question",
+      "readSpeakerProgress": "Question @current of @total",
+      "unansweredText": "Unanswered",
+      "answeredText": "Answered",
+      "currentQuestionText": "Current question",
+      "navigationLabel": "Questions",
+      "questionSetInstruction": "Choose question to display"
+    },
+    "endGame": {
+      "noResultMessage": "Finished",
+      "message": "Your results:",
+      "scoreBarLabel": "You got @finals out of @totals points",
+      "overallFeedback": [
+        {
+          "from": 0,
+          "to": 69,
+          "feedback": "Keep practising: read the explanations and try again."
+        },
+        {
+          "from": 70,
+          "to": 89,
+          "feedback": "Good work! You know the essentials of network layers and protocols."
+        },
+        {
+          "from": 90,
+          "to": 100,
+          "feedback": "Excellent! Your knowledge of network layers and protocols is solid."
+        }
+      ],
+      "solutionButtonText": "Show solution",
+      "retryButtonText": "Retry",
+      "finishButtonText": "Finish",
+      "submitButtonText": "Submit"
+    },
+    "multiChoiceUI": {
+      "checkAnswerButton": "Check",
+      "submitAnswerButton": "Submit",
+      "showSolutionButton": "Show solution",
+      "tryAgainButton": "Retry",
+      "tipsLabel": "Show tip",
+      "scoreBarLabel": "You got :num out of :total points",
+      "tipAvailable": "Tip available",
+      "feedbackAvailable": "Feedback available",
+      "readFeedback": "Read feedback",
+      "wrongAnswer": "Wrong answer",
+      "correctAnswer": "Correct answer",
+      "shouldCheck": "Should have been checked",
+      "shouldNotCheck": "Should not have been checked",
+      "noInput": "Please answer before viewing the solution",
+      "a11yCheck": "Check the answers. The responses will be marked as correct, incorrect, or unanswered.",
+      "a11yShowSolution": "Show the solution. The task will be marked with its correct solution.",
+      "a11yRetry": "Retry the task. Reset all responses and start the task over again."
+    },
+    "confirmCheck": {
+      "header": "Finish?",
+      "body": "Are you sure you wish to finish?",
+      "cancelLabel": "Cancel",
+      "confirmLabel": "Finish"
+    },
+    "confirmRetry": {
+      "header": "Retry?",
+      "body": "Are you sure you wish to retry?",
+      "cancelLabel": "Cancel",
+      "confirmLabel": "Confirm"
+    }
+  },
+  "fr": {
+    "title": "Couches et protocoles réseau — 20 questions",
+    "feedbackCorrect": "Bonne réponse.",
+    "intro": {
+      "title": "Couches et protocoles réseau",
+      "introduction": "<p>20 questions sur les couches OSI et TCP/IP, les protocoles essentiels et l'adressage. Répondez à chaque question puis vérifiez votre réponse. Il faut 70 % pour réussir.</p>",
+      "startButtonText": "Commencer le quiz"
+    },
+    "texts": {
+      "prevButton": "Question précédente",
+      "nextButton": "Question suivante",
+      "finishButton": "Terminer",
+      "submitButton": "Soumettre",
+      "textualProgress": "Question : @current sur @total",
+      "jumpToQuestion": "Question %d sur %total",
+      "questionLabel": "Question",
+      "readSpeakerProgress": "Question @current sur @total",
+      "unansweredText": "Pas de réponse donnée",
+      "answeredText": "Réponse donnée",
+      "currentQuestionText": "Question en cours",
+      "navigationLabel": "Questions",
+      "questionSetInstruction": "Choisissez la question à afficher"
+    },
+    "endGame": {
+      "noResultMessage": "Terminé",
+      "message": "Vos résultats :",
+      "scoreBarLabel": "Vous avez obtenu @finals sur @totals points",
+      "overallFeedback": [
+        {
+          "from": 0,
+          "to": 69,
+          "feedback": "Continuez à vous entraîner : lisez les explications et réessayez."
+        },
+        {
+          "from": 70,
+          "to": 89,
+          "feedback": "Bon travail ! Vous maîtrisez l'essentiel des couches et protocoles réseau."
+        },
+        {
+          "from": 90,
+          "to": 100,
+          "feedback": "Excellent ! Votre connaissance des couches et protocoles réseau est solide."
+        }
+      ],
+      "solutionButtonText": "Voir la solution",
+      "retryButtonText": "Recommencer",
+      "finishButtonText": "Terminer",
+      "submitButtonText": "Soumettre"
+    },
+    "multiChoiceUI": {
+      "checkAnswerButton": "Vérifier",
+      "submitAnswerButton": "Envoyer",
+      "showSolutionButton": "Afficher la solution",
+      "tryAgainButton": "Recommencer",
+      "tipsLabel": "Afficher les indices",
+      "scoreBarLabel": "Vous avez obtenu :num sur :total points",
+      "tipAvailable": "Indice disponible",
+      "feedbackAvailable": "Retour disponible",
+      "readFeedback": "Lire le commentaire",
+      "wrongAnswer": "Mauvaise réponse",
+      "correctAnswer": "Bonne réponse",
+      "shouldCheck": "Il fallait cocher ici",
+      "shouldNotCheck": "Il ne fallait pas cocher ici !",
+      "noInput": "Veuillez répondre avant de consulter la solution",
+      "a11yCheck": "Vérifiez les réponses. Les réponses seront marquées comme correctes, incorrectes ou sans réponse.",
+      "a11yShowSolution": "Montrez la solution. La tâche sera marquée avec sa solution correcte.",
+      "a11yRetry": "Réessayez la tâche. Réinitialisez toutes les réponses et recommencez."
+    },
+    "confirmCheck": {
+      "header": "Terminer ?",
+      "body": "Êtes-vous certain de vouloir terminer ?",
+      "cancelLabel": "Annuler",
+      "confirmLabel": "Terminer"
+    },
+    "confirmRetry": {
+      "header": "Recommencer ?",
+      "body": "Êtes-vous certain de vouloir recommencer ?",
+      "cancelLabel": "Annuler",
+      "confirmLabel": "Confirmer"
+    }
+  },
+  "it": {
+    "title": "Livelli e protocolli di rete — 20 domande",
+    "feedbackCorrect": "Risposta corretta.",
+    "intro": {
+      "title": "Livelli e protocolli di rete",
+      "introduction": "<p>20 domande sui livelli OSI e TCP/IP, sui protocolli principali e sull'indirizzamento. Rispondi a ogni domanda e verifica. Per superare la prova serve il 70%.</p>",
+      "startButtonText": "Inizia il quiz"
+    },
+    "texts": {
+      "prevButton": "Domanda precedente",
+      "nextButton": "Prossima domanda",
+      "finishButton": "Finito",
+      "submitButton": "Invia",
+      "textualProgress": "Domanda: @current di @total domande",
+      "jumpToQuestion": "Domanda %d di %total",
+      "questionLabel": "Domanda",
+      "readSpeakerProgress": "Domanda @current di @total",
+      "unansweredText": "Senza risposta",
+      "answeredText": "Risposta",
+      "currentQuestionText": "Domanda corrente",
+      "navigationLabel": "Domande",
+      "questionSetInstruction": "Scegli la domanda da visualizzare"
+    },
+    "endGame": {
+      "noResultMessage": "Finito",
+      "message": "Il tuo risultato:",
+      "scoreBarLabel": "Hai ottenuto @finals su @totals punti",
+      "overallFeedback": [
+        {
+          "from": 0,
+          "to": 69,
+          "feedback": "Continua ad esercitarti: leggi le spiegazioni e riprova."
+        },
+        {
+          "from": 70,
+          "to": 89,
+          "feedback": "Buon lavoro! Conosci l'essenziale dei livelli e dei protocolli di rete."
+        },
+        {
+          "from": 90,
+          "to": 100,
+          "feedback": "Eccellente! La tua conoscenza dei livelli e dei protocolli di rete è solida."
+        }
+      ],
+      "solutionButtonText": "Mostra soluzione",
+      "retryButtonText": "Riprova",
+      "finishButtonText": "Finito",
+      "submitButtonText": "Invia"
+    },
+    "multiChoiceUI": {
+      "checkAnswerButton": "Verifica",
+      "submitAnswerButton": "Invia",
+      "showSolutionButton": "Mostra la soluzione",
+      "tryAgainButton": "Riprova",
+      "tipsLabel": "Mostra suggerimento",
+      "scoreBarLabel": "Il tuo punteggio è :num su :total",
+      "tipAvailable": "Suggerimento disponibile",
+      "feedbackAvailable": "Feedback disponibile",
+      "readFeedback": "Leggi il feedback",
+      "wrongAnswer": "Risposta sbagliata",
+      "correctAnswer": "Risposta corretta",
+      "shouldCheck": "Avrebbe dovuto essere verificato",
+      "shouldNotCheck": "Non avrebbe dovuto essere verificato",
+      "noInput": "Per favore rispondi prima di vedere la soluzione",
+      "a11yCheck": "Verifica le risposte. Le risposte saranno contrassegnate come corrette, errate o senza risposta.",
+      "a11yShowSolution": "Mostra la soluzione. L'attività sarà contrassegnata con la soluzione corretta.",
+      "a11yRetry": "Riprova l'attività. Azzera tutte le risposte e ricomincia."
+    },
+    "confirmCheck": {
+      "header": "Finito?",
+      "body": "Sei sicuro di voler concludere?",
+      "cancelLabel": "Annulla",
+      "confirmLabel": "Finito"
+    },
+    "confirmRetry": {
+      "header": "Vuoi riprovare?",
+      "body": "Sei sicuro di voler riprovare?",
+      "cancelLabel": "Annulla",
+      "confirmLabel": "Conferma"
+    }
+  },
+  "de": {
+    "title": "Netzwerkschichten und Protokolle — 20 Fragen",
+    "feedbackCorrect": "Richtig.",
+    "intro": {
+      "title": "Netzwerkschichten und Protokolle",
+      "introduction": "<p>20 Fragen zu den OSI- und TCP/IP-Schichten, wichtigen Protokollen und Adressierung. Beantworte jede Frage und prüfe deine Antwort. Zum Bestehen sind 70 % nötig.</p>",
+      "startButtonText": "Quiz starten"
+    },
+    "texts": {
+      "prevButton": "Zurück",
+      "nextButton": "Weiter",
+      "finishButton": "Beenden",
+      "submitButton": "Absenden",
+      "textualProgress": "Aktuelle Frage: @current von @total Fragen",
+      "jumpToQuestion": "Frage %d von %total",
+      "questionLabel": "Frage",
+      "readSpeakerProgress": "Frage @current von @total",
+      "unansweredText": "Unbeantwortet",
+      "answeredText": "Beantwortet",
+      "currentQuestionText": "Aktuelle Frage",
+      "navigationLabel": "Fragen",
+      "questionSetInstruction": "Wähle die anzuzeigende Frage"
+    },
+    "endGame": {
+      "noResultMessage": "Quiz beendet",
+      "message": "Dein Ergebnis:",
+      "scoreBarLabel": "Du hast @finals von @totals Punkten erreicht",
+      "overallFeedback": [
+        {
+          "from": 0,
+          "to": 69,
+          "feedback": "Übe weiter: Lies die Erklärungen und versuche es erneut."
+        },
+        {
+          "from": 70,
+          "to": 89,
+          "feedback": "Gut gemacht! Du beherrschst die Grundlagen der Netzwerkschichten und Protokolle."
+        },
+        {
+          "from": 90,
+          "to": 100,
+          "feedback": "Ausgezeichnet! Dein Wissen über Netzwerkschichten und Protokolle ist sehr solide."
+        }
+      ],
+      "solutionButtonText": "Lösung anzeigen",
+      "retryButtonText": "Wiederholen",
+      "finishButtonText": "Beenden",
+      "submitButtonText": "Absenden"
+    },
+    "multiChoiceUI": {
+      "checkAnswerButton": "Überprüfen",
+      "submitAnswerButton": "Absenden",
+      "showSolutionButton": "Lösung anzeigen",
+      "tryAgainButton": "Wiederholen",
+      "tipsLabel": "Hinweis anzeigen",
+      "scoreBarLabel": "Du hast :num von :total Punkten erreicht",
+      "tipAvailable": "Hinweis verfügbar",
+      "feedbackAvailable": "Rückmeldung verfügbar",
+      "readFeedback": "Rückmeldung vorlesen",
+      "wrongAnswer": "Falsche Antwort",
+      "correctAnswer": "Richtige Antwort",
+      "shouldCheck": "Hätte gewählt werden müssen",
+      "shouldNotCheck": "Hätte nicht gewählt werden sollen",
+      "noInput": "Bitte antworte, bevor du die Lösung ansiehst",
+      "a11yCheck": "Die Antworten überprüfen. Die Auswahlen werden als richtig, falsch oder fehlend markiert.",
+      "a11yShowSolution": "Die Lösung anzeigen. Die richtigen Lösungen werden in der Aufgabe angezeigt.",
+      "a11yRetry": "Die Aufgabe wiederholen. Alle Versuche werden zurückgesetzt und die Aufgabe erneut gestartet."
+    },
+    "confirmCheck": {
+      "header": "Beenden?",
+      "body": "Ganz sicher beenden?",
+      "cancelLabel": "Abbrechen",
+      "confirmLabel": "Beenden"
+    },
+    "confirmRetry": {
+      "header": "Wiederholen?",
+      "body": "Ganz sicher wiederholen?",
+      "cancelLabel": "Abbrechen",
+      "confirmLabel": "Bestätigen"
+    }
+  }
+}

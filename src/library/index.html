@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="H5P library: the bundled network quiz plus any .h5p file dropped into the mounted library folder.">
+  <title>H5P Library</title>
+  <link rel="stylesheet" href="../preview/styles.css">
+  <link rel="stylesheet" href="./library.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H5P</span>
+        <div class="brand-copy">
+          <h1>H5P Library</h1>
+          <p>Bundled content and every .h5p file placed in the mounted library folder.</p>
+        </div>
+      </div>
+      <nav class="header-tools" aria-label="Sections">
+        <a class="library-link" href="../preview/">Quiz preview</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="quiz-shell" aria-labelledby="library-heading">
+        <div class="library-toolbar">
+          <div>
+            <h2 id="library-heading">Content</h2>
+            <p class="hint" id="library-count">Loading…</p>
+          </div>
+          <label class="filter">
+            <span class="filter-label">Filter</span>
+            <input id="library-filter" type="search" placeholder="Title, language or type" autocomplete="off" spellcheck="false">
+          </label>
+        </div>
+
+        <p class="status" id="library-status" role="status" aria-live="polite"></p>
+        <p class="library-message" id="library-message" hidden></p>
+
+        <ul class="library-list" id="library-list"></ul>
+      </section>
+
+      <section class="quiz-shell viewer-shell" id="viewer" aria-labelledby="viewer-title" hidden>
+        <div class="viewer-header">
+          <div>
+            <p class="viewer-eyebrow">Viewing</p>
+            <h2 id="viewer-title">Content</h2>
+          </div>
+          <button type="button" class="button-secondary" id="viewer-close">Close</button>
+        </div>
+        <p class="status" id="viewer-status" role="status" aria-live="polite"></p>
+        <div class="quiz-host" id="viewer-host"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>Drop .h5p files into <code>./library</code> on the host, then restart the container.</p>
+    </footer>
+  </div>
+
+  <script src="../preview/player/main.bundle.js" defer></script>
+  <script src="./library.js" defer></script>
+</body>
+</html>

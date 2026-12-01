@@ -1,0 +1,9 @@
+node_modules/
+dist/
+build/
+.idea/
+*.log
+
+# Drop-in .h5p files are local content, not source.
+library/*
+!library/.gitkeep

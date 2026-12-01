@@ -1,0 +1,19 @@
+{
+  "name": "h5p-creator",
+  "version": "1.0.0",
+  "description": "Multilingual H5P quiz on network layers and protocols (EN/FR/IT/DE)",
+  "main": "index.js",
+  "scripts": {
+    "build": "node index.js",
+    "preview": "node index.js && node serve.js",
+    "serve": "node serve.js",
+    "docker:up": "docker compose up --build",
+    "docker:down": "docker compose down"
+  },
+  "private": true,
+  "license": "MIT",
+  "devDependencies": {
+    "adm-zip": "^0.6.1",
+    "h5p-standalone": "^3.8.2"
+  }
+}

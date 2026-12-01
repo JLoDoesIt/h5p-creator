@@ -1,0 +1,20 @@
+name: h5p-viewer
+
+services:
+  h5p-viewer:
+    build:
+      context: .
+      dockerfile: docker/Dockerfile
+    image: h5p-viewer:latest
+    ports:
+      - "${H5P_PORT:-8080}:80"
+    volumes:
+      # Drop .h5p files in ./library and restart the container to list them.
+      - ./library:/library:ro
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/library/index.json"]
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s

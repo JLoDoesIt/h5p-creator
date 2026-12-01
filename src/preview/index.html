@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="A 20-question H5P quiz on network layers and protocols, available in English, French, Italian and German.">
+  <title>Network Layers &amp; Protocols — Quiz</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page">
+    <header class="site-header">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">H5P</span>
+        <div class="brand-copy">
+          <h1 data-i18n="heading">Network Layers &amp; Protocols</h1>
+          <p data-i18n="subheading">20 questions on OSI and TCP/IP layers, essential protocols and addressing.</p>
+        </div>
+      </div>
+      <div class="header-tools">
+        <nav class="lang-switcher" aria-label="Language" data-i18n-aria-label="language">
+          <button type="button" data-lang="en" lang="en">English</button>
+          <button type="button" data-lang="fr" lang="fr">Français</button>
+          <button type="button" data-lang="it" lang="it">Italiano</button>
+          <button type="button" data-lang="de" lang="de">Deutsch</button>
+        </nav>
+        <a class="library-link" href="../library/">Library</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="quiz-shell">
+        <p class="status" id="status" role="status" aria-live="polite"></p>
+        <div id="quiz-host" class="quiz-host"></div>
+        <div class="quiz-footer">
+          <p class="hint" data-i18n="restartHint">Switching language restarts the quiz.</p>
+          <a class="download" id="download" href="#" download data-i18n="download">Download .h5p</a>
+        </div>
+      </div>
+    </main>
+
+    <footer class="site-footer">
+      <p data-i18n="footer">Built with H5P Question Set. Hosted with h5p-standalone.</p>
+    </footer>
+  </div>
+
+  <script src="./player/main.bundle.js" defer></script>
+  <script src="./app.js" defer></script>
+</body>
+</html>

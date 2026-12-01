@@ -1,0 +1,1066 @@
+{
+  "id": "network-layers-protocols",
+  "passPercentage": 70,
+  "questions": [
+    {
+      "id": "q01",
+      "question": {
+        "en": "Which OSI layer is responsible for logical addressing and routing between networks?",
+        "fr": "Quelle couche du modèle OSI est responsable de l'adressage logique et du routage entre réseaux ?",
+        "it": "Quale livello del modello OSI è responsabile dell'indirizzamento logico e dell'instradamento tra reti?",
+        "de": "Welche OSI-Schicht ist für die logische Adressierung und das Routing zwischen Netzwerken zuständig?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Data link",
+            "fr": "Liaison de données",
+            "it": "Livello di collegamento",
+            "de": "Sicherungsschicht"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Network",
+            "fr": "Réseau",
+            "it": "Rete",
+            "de": "Vermittlungsschicht"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Transport",
+            "fr": "Transport",
+            "it": "Trasporto",
+            "de": "Transportschicht"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Session",
+            "fr": "Session",
+            "it": "Sessione",
+            "de": "Sitzungsschicht"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Layer 3 (network) uses logical IP addresses and chooses the best path between networks; MAC addresses belong to Layer 2.",
+        "fr": "La couche 3 (réseau) utilise les adresses IP logiques et choisit le meilleur chemin entre les réseaux ; les adresses MAC appartiennent à la couche 2.",
+        "it": "Il livello 3 (rete) usa indirizzi IP logici e sceglie il percorso migliore tra le reti; gli indirizzi MAC appartengono al livello 2.",
+        "de": "Schicht 3 (Vermittlung) nutzt logische IP-Adressen und wählt den besten Pfad zwischen Netzwerken; MAC-Adressen gehören zu Schicht 2."
+      }
+    },
+    {
+      "id": "q02",
+      "question": {
+        "en": "Which transport protocol is connectionless and does not guarantee delivery?",
+        "fr": "Quel protocole de transport est sans connexion et ne garantit pas la livraison ?",
+        "it": "Quale protocollo di trasporto è senza connessione e non garantisce la consegna?",
+        "de": "Welches Transportprotokoll ist verbindungslos und garantiert keine Zustellung?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "TCP",
+            "fr": "TCP",
+            "it": "TCP",
+            "de": "TCP"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "UDP",
+            "fr": "UDP",
+            "it": "UDP",
+            "de": "UDP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ICMP",
+            "fr": "ICMP",
+            "it": "ICMP",
+            "de": "ICMP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "SCTP",
+            "fr": "SCTP",
+            "it": "SCTP",
+            "de": "SCTP"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "UDP sends datagrams without a handshake, ordering or retransmission; TCP provides all three.",
+        "fr": "UDP envoie des datagrammes sans poignée de main, sans ordre ni retransmission ; TCP assure ces trois fonctions.",
+        "it": "UDP invia datagrammi senza handshake, ordinamento o ritrasmissione; TCP offre tutte e tre le cose.",
+        "de": "UDP sendet Datagramme ohne Handshake, Reihenfolge oder Neuübertragung; TCP bietet alle drei."
+      }
+    },
+    {
+      "id": "q03",
+      "question": {
+        "en": "What is the main purpose of DNS?",
+        "fr": "Quel est le rôle principal du DNS ?",
+        "it": "Qual è lo scopo principale del DNS?",
+        "de": "Was ist die Hauptaufgabe von DNS?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Assign IP addresses automatically",
+            "fr": "Attribuer automatiquement des adresses IP",
+            "it": "Assegnare automaticamente gli indirizzi IP",
+            "de": "IP-Adressen automatisch zuweisen"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Resolve domain names to IP addresses",
+            "fr": "Résoudre les noms de domaine en adresses IP",
+            "it": "Risolvere i nomi di dominio in indirizzi IP",
+            "de": "Domainnamen in IP-Adressen auflösen"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Encrypt web traffic",
+            "fr": "Chiffrer le trafic web",
+            "it": "Crittografare il traffico web",
+            "de": "Webverkehr verschlüsseln"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Route packets between autonomous systems",
+            "fr": "Router les paquets entre systèmes autonomes",
+            "it": "Instradare i pacchetti tra sistemi autonomi",
+            "de": "Pakete zwischen autonomen Systemen weiterleiten"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "DNS is a distributed naming system that maps names such as example.com to IP addresses and other records.",
+        "fr": "Le DNS est un système de noms distribué qui associe des noms comme example.com à des adresses IP et à d'autres enregistrements.",
+        "it": "Il DNS è un sistema distribuito di nomi che associa nomi come example.com a indirizzi IP e ad altri record.",
+        "de": "DNS ist ein verteiltes Namenssystem, das Namen wie example.com IP-Adressen und anderen Ressourceneinträgen zuordnet."
+      }
+    },
+    {
+      "id": "q04",
+      "question": {
+        "en": "Which protocol maps an IP address to a MAC address on a local network?",
+        "fr": "Quel protocole associe une adresse IP à une adresse MAC sur un réseau local ?",
+        "it": "Quale protocollo associa un indirizzo IP a un indirizzo MAC su una rete locale?",
+        "de": "Welches Protokoll ordnet eine IP-Adresse einer MAC-Adresse in einem lokalen Netzwerk zu?"
+      },
+      "answers": [
+        {
+          "correct": true,
+          "text": {
+            "en": "ARP",
+            "fr": "ARP",
+            "it": "ARP",
+            "de": "ARP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "DHCP",
+            "fr": "DHCP",
+            "it": "DHCP",
+            "de": "DHCP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "DNS",
+            "fr": "DNS",
+            "it": "DNS",
+            "de": "DNS"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "NTP",
+            "fr": "NTP",
+            "it": "NTP",
+            "de": "NTP"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "ARP broadcasts a request such as “who has 192.168.1.1?” and learns the MAC address that replies; results are cached for a short time.",
+        "fr": "ARP diffuse une requête du type « qui a 192.168.1.1 ? » et mémorise l'adresse MAC qui répond ; le résultat est mis en cache brièvement.",
+        "it": "ARP trasmette in broadcast una richiesta come «chi ha 192.168.1.1?» e apprende l'indirizzo MAC che risponde; il risultato viene memorizzato per breve tempo.",
+        "de": "ARP sendet eine Anfrage wie „Wer hat 192.168.1.1?“ als Broadcast und lernt die MAC-Adresse der Antwort; das Ergebnis wird kurz zwischengespeichert."
+      }
+    },
+    {
+      "id": "q05",
+      "question": {
+        "en": "Which port does HTTPS use by default?",
+        "fr": "Quel port HTTPS utilise-t-il par défaut ?",
+        "it": "Quale porta usa HTTPS per impostazione predefinita?",
+        "de": "Welchen Port verwendet HTTPS standardmäßig?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "21",
+            "fr": "21",
+            "it": "21",
+            "de": "21"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "80",
+            "fr": "80",
+            "it": "80",
+            "de": "80"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "443",
+            "fr": "443",
+            "it": "443",
+            "de": "443"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "8080",
+            "fr": "8080",
+            "it": "8080",
+            "de": "8080"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "HTTPS is HTTP over TLS and uses TCP port 443; plain HTTP uses port 80, while FTP control uses 21.",
+        "fr": "HTTPS est HTTP sur TLS et utilise le port TCP 443 ; HTTP simple utilise le port 80, tandis que le contrôle FTP utilise 21.",
+        "it": "HTTPS è HTTP su TLS e usa la porta TCP 443; HTTP semplice usa la porta 80, mentre il controllo FTP usa la 21.",
+        "de": "HTTPS ist HTTP über TLS und nutzt TCP-Port 443; reines HTTP nutzt Port 80, FTP-Steuerung Port 21."
+      }
+    },
+    {
+      "id": "q06",
+      "question": {
+        "en": "What is the PDU (protocol data unit) of the data link layer?",
+        "fr": "Quelle est la PDU (unité de données de protocole) de la couche liaison de données ?",
+        "it": "Qual è la PDU (unità di dati di protocollo) del livello di collegamento dati?",
+        "de": "Was ist die PDU (Protocol Data Unit) der Sicherungsschicht?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Segment",
+            "fr": "Segment",
+            "it": "Segmento",
+            "de": "Segment"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Packet",
+            "fr": "Paquet",
+            "it": "Pacchetto",
+            "de": "Paket"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Frame",
+            "fr": "Trame",
+            "it": "Frame",
+            "de": "Frame"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Datagram",
+            "fr": "Datagramme",
+            "it": "Datagramma",
+            "de": "Datagramm"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Layer 2 encapsulates packets into frames; “segment” is used at Layer 4 (TCP), “packet” at Layer 3 and “datagram” commonly for UDP or IP.",
+        "fr": "La couche 2 encapsule les paquets dans des trames ; « segment » désigne la couche 4 (TCP), « paquet » la couche 3 et « datagramme » souvent UDP ou IP.",
+        "it": "Il livello 2 incapsula i pacchetti in frame; «segmento» indica il livello 4 (TCP), «pacchetto» il livello 3 e «datagramma» spesso UDP o IP.",
+        "de": "Schicht 2 kapselt Pakete in Frames; „Segment“ gehört zu Schicht 4 (TCP), „Paket“ zu Schicht 3 und „Datagramm“ meist zu UDP oder IP."
+      }
+    },
+    {
+      "id": "q07",
+      "question": {
+        "en": "Which TCP mechanism ensures reliable, ordered delivery?",
+        "fr": "Quel mécanisme TCP garantit une livraison fiable et ordonnée ?",
+        "it": "Quale meccanismo TCP garantisce una consegna affidabile e ordinata?",
+        "de": "Welcher TCP-Mechanismus sorgt für zuverlässige, geordnete Zustellung?"
+      },
+      "answers": [
+        {
+          "correct": true,
+          "text": {
+            "en": "Sequence numbers and acknowledgements",
+            "fr": "Numéros de séquence et accusés de réception",
+            "it": "Numeri di sequenza e riscontri",
+            "de": "Sequenznummern und Bestätigungen"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "TTL decrement",
+            "fr": "Décrémentation du TTL",
+            "it": "Decremento del TTL",
+            "de": "Dekrementieren der TTL"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Port multiplexing",
+            "fr": "Multiplexage des ports",
+            "it": "Multiplexing delle porte",
+            "de": "Port-Multiplexing"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Packet fragmentation",
+            "fr": "Fragmentation des paquets",
+            "it": "Frammentazione dei pacchetti",
+            "de": "Paketfragmentierung"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "TCP numbers bytes, acknowledges received data and retransmits lost segments, so the receiver can rebuild the stream in order.",
+        "fr": "TCP numérote les octets, accuse réception des données et retransmet les segments perdus, ce qui permet au destinataire de reconstruire le flux dans l'ordre.",
+        "it": "TCP numera i byte, conferma i dati ricevuti e ritrasmette i segmenti persi, così il destinatario può ricostruire il flusso in ordine.",
+        "de": "TCP nummeriert Bytes, bestätigt empfangene Daten und überträgt verlorene Segmente erneut, sodass der Empfänger den Datenstrom in der richtigen Reihenfolge zusammensetzen kann."
+      }
+    },
+    {
+      "id": "q08",
+      "question": {
+        "en": "Which protocol and port are used for secure remote administration?",
+        "fr": "Quel protocole et quel port sont utilisés pour l'administration à distance sécurisée ?",
+        "it": "Quale protocollo e quale porta si usano per l'amministrazione remota sicura?",
+        "de": "Welches Protokoll und welcher Port werden für sichere Fernadministration verwendet?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Telnet, 23",
+            "fr": "Telnet, 23",
+            "it": "Telnet, 23",
+            "de": "Telnet, 23"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "SSH, 22",
+            "fr": "SSH, 22",
+            "it": "SSH, 22",
+            "de": "SSH, 22"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "RDP, 3389",
+            "fr": "RDP, 3389",
+            "it": "RDP, 3389",
+            "de": "RDP, 3389"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "SNMP, 161",
+            "fr": "SNMP, 161",
+            "it": "SNMP, 161",
+            "de": "SNMP, 161"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "SSH (port 22) encrypts remote shell sessions; Telnet (23) sends credentials in clear text, and RDP/SNMP are different services.",
+        "fr": "SSH (port 22) chiffre les sessions shell distantes ; Telnet (23) transmet les identifiants en clair, et RDP/SNMP sont d'autres services.",
+        "it": "SSH (porta 22) crittografa le sessioni shell remote; Telnet (23) invia le credenziali in chiaro, mentre RDP/SNMP sono servizi diversi.",
+        "de": "SSH (Port 22) verschlüsselt entfernte Shell-Sitzungen; Telnet (23) überträgt Anmeldedaten im Klartext, RDP/SNMP sind andere Dienste."
+      }
+    },
+    {
+      "id": "q09",
+      "question": {
+        "en": "What is the address size and usual notation of IPv6?",
+        "fr": "Quelle est la taille d'adresse et la notation habituelle d'IPv6 ?",
+        "it": "Qual è la dimensione dell'indirizzo e la notazione usuale di IPv6?",
+        "de": "Wie groß ist eine IPv6-Adresse und wie wird sie üblicherweise notiert?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "32 bits, dotted decimal",
+            "fr": "32 bits, notation décimale pointée",
+            "it": "32 bit, notazione decimale puntata",
+            "de": "32 Bit, punktierte Dezimalnotation"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "64 bits, hexadecimal",
+            "fr": "64 bits, hexadécimal",
+            "it": "64 bit, esadecimale",
+            "de": "64 Bit, hexadezimal"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "128 bits, hexadecimal",
+            "fr": "128 bits, hexadécimal",
+            "it": "128 bit, esadecimale",
+            "de": "128 Bit, hexadezimal"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "256 bits, binary",
+            "fr": "256 bits, binaire",
+            "it": "256 bit, binario",
+            "de": "256 Bit, binär"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "IPv6 uses 128-bit addresses written as eight groups of hexadecimal digits, e.g. 2001:db8::1. IPv4 uses 32 bits.",
+        "fr": "IPv6 utilise des adresses de 128 bits écrites en huit groupes de chiffres hexadécimaux, par ex. 2001:db8::1. IPv4 utilise 32 bits.",
+        "it": "IPv6 usa indirizzi di 128 bit scritti come otto gruppi di cifre esadecimali, ad es. 2001:db8::1. IPv4 usa 32 bit.",
+        "de": "IPv6 nutzt 128-Bit-Adressen aus acht Gruppen hexadezimaler Ziffern, z. B. 2001:db8::1. IPv4 nutzt 32 Bit."
+      }
+    },
+    {
+      "id": "q10",
+      "question": {
+        "en": "What does a router use to decide where to forward a packet?",
+        "fr": "Qu'utilise un routeur pour décider où transmettre un paquet ?",
+        "it": "Che cosa usa un router per decidere dove inoltrare un pacchetto?",
+        "de": "Woran entscheidet ein Router, wohin er ein Paket weiterleitet?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "MAC address table",
+            "fr": "Table d'adresses MAC",
+            "it": "Tabella degli indirizzi MAC",
+            "de": "MAC-Adresstabelle"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Destination IP address and routing table",
+            "fr": "Adresse IP de destination et table de routage",
+            "it": "Indirizzo IP di destinazione e tabella di routing",
+            "de": "Ziel-IP-Adresse und Routing-Tabelle"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Source port number",
+            "fr": "Numéro de port source",
+            "it": "Numero di porta di origine",
+            "de": "Quellportnummer"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ARP cache only",
+            "fr": "Cache ARP uniquement",
+            "it": "Solo cache ARP",
+            "de": "Nur ARP-Cache"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "A router matches the destination IP address against its routing table, usually choosing the most specific (longest-prefix) route.",
+        "fr": "Un routeur compare l'adresse IP de destination à sa table de routage et choisit généralement la route la plus spécifique (préfixe le plus long).",
+        "it": "Un router confronta l'indirizzo IP di destinazione con la propria tabella di routing, scegliendo di solito la rotta più specifica (prefisso più lungo).",
+        "de": "Ein Router vergleicht die Ziel-IP-Adresse mit seiner Routing-Tabelle und wählt meist die spezifischste Route (längstes Präfix)."
+      }
+    },
+    {
+      "id": "q11",
+      "question": {
+        "en": "Which protocol automatically provides hosts with an IP address, gateway and DNS servers?",
+        "fr": "Quel protocole fournit automatiquement aux hôtes une adresse IP, une passerelle et des serveurs DNS ?",
+        "it": "Quale protocollo fornisce automaticamente agli host un indirizzo IP, un gateway e server DNS?",
+        "de": "Welches Protokoll stellt Hosts automatisch eine IP-Adresse, ein Gateway und DNS-Server bereit?"
+      },
+      "answers": [
+        {
+          "correct": true,
+          "text": {
+            "en": "DHCP",
+            "fr": "DHCP",
+            "it": "DHCP",
+            "de": "DHCP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "DNS",
+            "fr": "DNS",
+            "it": "DNS",
+            "de": "DNS"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ARP",
+            "fr": "ARP",
+            "it": "ARP",
+            "de": "ARP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ICMP",
+            "fr": "ICMP",
+            "it": "ICMP",
+            "de": "ICMP"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "DHCP leases the configuration using the DORA exchange: Discover, Offer, Request, Acknowledgement.",
+        "fr": "DHCP attribue la configuration via l'échange DORA : Discover, Offer, Request, Acknowledgement.",
+        "it": "DHCP assegna la configurazione tramite lo scambio DORA: Discover, Offer, Request, Acknowledgement.",
+        "de": "DHCP vergibt die Konfiguration über den DORA-Ablauf: Discover, Offer, Request, Acknowledgement."
+      }
+    },
+    {
+      "id": "q12",
+      "question": {
+        "en": "Which ICMP message type does the ping command use?",
+        "fr": "Quel type de message ICMP la commande ping utilise-t-elle ?",
+        "it": "Quale tipo di messaggio ICMP usa il comando ping?",
+        "de": "Welchen ICMP-Nachrichtentyp verwendet der Befehl ping?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Destination unreachable",
+            "fr": "Destination inaccessible",
+            "it": "Destinazione irraggiungibile",
+            "de": "Ziel nicht erreichbar"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Echo request / echo reply",
+            "fr": "Demande d'écho / réponse d'écho",
+            "it": "Echo request / echo reply",
+            "de": "Echo Request / Echo Reply"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Time exceeded",
+            "fr": "Délai dépassé",
+            "it": "Tempo superato",
+            "de": "Zeit überschritten"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Redirect",
+            "fr": "Redirection",
+            "it": "Reindirizzamento",
+            "de": "Umleitung"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "ping sends an ICMP Echo Request and waits for an Echo Reply; routers use Time Exceeded when a packet's TTL runs out (as in traceroute).",
+        "fr": "ping envoie une demande d'écho ICMP et attend une réponse d'écho ; les routeurs utilisent Time Exceeded quand le TTL expire (comme dans traceroute).",
+        "it": "ping invia una Echo Request ICMP e attende una Echo Reply; i router usano Time Exceeded quando il TTL scade (come in traceroute).",
+        "de": "ping sendet eine ICMP Echo Request und wartet auf eine Echo Reply; Router nutzen Time Exceeded, wenn die TTL abläuft (etwa bei traceroute)."
+      }
+    },
+    {
+      "id": "q13",
+      "question": {
+        "en": "Which of these is a link-state interior gateway protocol (IGP)?",
+        "fr": "Lequel de ces protocoles est un protocole de passerelle intérieure (IGP) à état de liens ?",
+        "it": "Quale di questi è un protocollo gateway interno (IGP) link-state?",
+        "de": "Welches dieser Protokolle ist ein Link-State-Interior-Gateway-Protokoll (IGP)?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "RIP",
+            "fr": "RIP",
+            "it": "RIP",
+            "de": "RIP"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "OSPF",
+            "fr": "OSPF",
+            "it": "OSPF",
+            "de": "OSPF"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "BGP",
+            "fr": "BGP",
+            "it": "BGP",
+            "de": "BGP"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ARP",
+            "fr": "ARP",
+            "it": "ARP",
+            "de": "ARP"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "OSPF is a link-state IGP that builds a topology map; RIP is distance-vector, BGP is an exterior gateway protocol and ARP is not a routing protocol.",
+        "fr": "OSPF est un IGP à état de liens qui construit une carte de topologie ; RIP est à vecteur de distance, BGP est un protocole de passerelle extérieure et ARP n'est pas un protocole de routage.",
+        "it": "OSPF è un IGP link-state che costruisce una mappa della topologia; RIP è distance-vector, BGP è un protocollo gateway esterno e ARP non è un protocollo di routing.",
+        "de": "OSPF ist ein Link-State-IGP und baut eine Topologiekarte auf; RIP ist Distance-Vector, BGP ein Exterior-Gateway-Protokoll und ARP kein Routing-Protokoll."
+      }
+    },
+    {
+      "id": "q14",
+      "question": {
+        "en": "What does the TTL field in an IPv4 header prevent?",
+        "fr": "Que prévient le champ TTL d'un en-tête IPv4 ?",
+        "it": "Che cosa impedisce il campo TTL in un'intestazione IPv4?",
+        "de": "Was verhindert das TTL-Feld im IPv4-Header?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Packets from being fragmented",
+            "fr": "La fragmentation des paquets",
+            "it": "La frammentazione dei pacchetti",
+            "de": "Die Fragmentierung von Paketen"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Packets circulating forever in routing loops",
+            "fr": "La circulation infinie des paquets dans les boucles de routage",
+            "it": "La circolazione infinita dei pacchetti nei loop di routing",
+            "de": "Das endlose Kreisen von Paketen in Routing-Schleifen"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Packets from being encrypted",
+            "fr": "Le chiffrement des paquets",
+            "it": "La crittografia dei pacchetti",
+            "de": "Die Verschlüsselung von Paketen"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Packets from being NATted",
+            "fr": "La traduction NAT des paquets",
+            "it": "La traduzione NAT dei pacchetti",
+            "de": "Die NAT-Übersetzung von Paketen"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Each router decrements TTL by one; when it reaches zero the packet is discarded and an ICMP Time Exceeded message is returned.",
+        "fr": "Chaque routeur décrémente le TTL de 1 ; lorsqu'il atteint zéro, le paquet est éliminé et un message ICMP Time Exceeded est renvoyé.",
+        "it": "Ogni router decrementa il TTL di uno; quando arriva a zero il pacchetto viene scartato e viene restituito un messaggio ICMP Time Exceeded.",
+        "de": "Jeder Router verringert die TTL um eins; bei null wird das Paket verworfen und eine ICMP-Time-Exceeded-Nachricht zurückgesendet."
+      }
+    },
+    {
+      "id": "q15",
+      "question": {
+        "en": "What is the correct sequence of the TCP three-way handshake?",
+        "fr": "Quelle est la séquence correcte de la poignée de main en trois temps TCP ?",
+        "it": "Qual è la sequenza corretta dell'handshake TCP a tre vie?",
+        "de": "Wie lautet die korrekte Reihenfolge des TCP-Drei-Wege-Handshakes?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "SYN, ACK, SYN-ACK",
+            "fr": "SYN, ACK, SYN-ACK",
+            "it": "SYN, ACK, SYN-ACK",
+            "de": "SYN, ACK, SYN-ACK"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "SYN, SYN-ACK, ACK",
+            "fr": "SYN, SYN-ACK, ACK",
+            "it": "SYN, SYN-ACK, ACK",
+            "de": "SYN, SYN-ACK, ACK"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "ACK, SYN, SYN-ACK",
+            "fr": "ACK, SYN, SYN-ACK",
+            "it": "ACK, SYN, SYN-ACK",
+            "de": "ACK, SYN, SYN-ACK"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "SYN-ACK, SYN, ACK",
+            "fr": "SYN-ACK, SYN, ACK",
+            "it": "SYN-ACK, SYN, ACK",
+            "de": "SYN-ACK, SYN, ACK"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "The client sends SYN, the server answers SYN-ACK, and the client completes the handshake with ACK.",
+        "fr": "Le client envoie SYN, le serveur répond SYN-ACK, puis le client termine la poignée de main avec ACK.",
+        "it": "Il client invia SYN, il server risponde SYN-ACK e il client completa l'handshake con ACK.",
+        "de": "Der Client sendet SYN, der Server antwortet mit SYN-ACK, und der Client schließt den Handshake mit ACK ab."
+      }
+    },
+    {
+      "id": "q16",
+      "question": {
+        "en": "Which statement best distinguishes TCP from UDP?",
+        "fr": "Quelle affirmation distingue le mieux TCP d'UDP ?",
+        "it": "Quale affermazione distingue meglio TCP da UDP?",
+        "de": "Welche Aussage unterscheidet TCP am besten von UDP?"
+      },
+      "answers": [
+        {
+          "correct": true,
+          "text": {
+            "en": "TCP is connection-oriented and reliable; UDP is connectionless and best-effort",
+            "fr": "TCP est orienté connexion et fiable ; UDP est sans connexion et au mieux",
+            "it": "TCP è orientato alla connessione e affidabile; UDP è senza connessione e best-effort",
+            "de": "TCP ist verbindungsorientiert und zuverlässig; UDP ist verbindungslos und Best-Effort"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "TCP is faster because it has less overhead",
+            "fr": "TCP est plus rapide car il a moins de surcharge",
+            "it": "TCP è più veloce perché ha meno overhead",
+            "de": "TCP ist schneller, weil es weniger Overhead hat"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "UDP guarantees ordering but not delivery",
+            "fr": "UDP garantit l'ordre mais pas la livraison",
+            "it": "UDP garantisce l'ordine ma non la consegna",
+            "de": "UDP garantiert die Reihenfolge, aber nicht die Zustellung"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "TCP works only on LANs and UDP only on WANs",
+            "fr": "TCP fonctionne uniquement en LAN et UDP uniquement en WAN",
+            "it": "TCP funziona solo nelle LAN e UDP solo nelle WAN",
+            "de": "TCP funktioniert nur in LANs und UDP nur in WANs"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "TCP establishes a connection, acknowledges data and retransmits; UDP just sends datagrams with lower overhead and no delivery guarantee. Both work across LANs and WANs.",
+        "fr": "TCP établit une connexion, accuse réception et retransmet ; UDP envoie simplement des datagrammes avec moins de surcharge et sans garantie de livraison. Les deux fonctionnent en LAN comme en WAN.",
+        "it": "TCP stabilisce una connessione, conferma i dati e ritrasmette; UDP invia semplicemente datagrammi con meno overhead e senza garanzia di consegna. Entrambi funzionano in LAN e WAN.",
+        "de": "TCP baut eine Verbindung auf, bestätigt Daten und überträgt erneut; UDP sendet einfach Datagramme mit weniger Overhead und ohne Zustellgarantie. Beide funktionieren in LANs und WANs."
+      }
+    },
+    {
+      "id": "q17",
+      "question": {
+        "en": "Which TCP/IP model layer corresponds to the OSI data link and physical layers?",
+        "fr": "Quelle couche du modèle TCP/IP correspond aux couches liaison de données et physique du modèle OSI ?",
+        "it": "Quale livello del modello TCP/IP corrisponde ai livelli di collegamento dati e fisico del modello OSI?",
+        "de": "Welche Schicht des TCP/IP-Modells entspricht den OSI-Schichten Sicherung und Bitübertragung?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Application",
+            "fr": "Application",
+            "it": "Applicazione",
+            "de": "Anwendung"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Transport",
+            "fr": "Transport",
+            "it": "Trasporto",
+            "de": "Transport"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Internet",
+            "fr": "Internet",
+            "it": "Internet",
+            "de": "Internet"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Network access (link)",
+            "fr": "Accès réseau (liaison)",
+            "it": "Accesso alla rete (collegamento)",
+            "de": "Netzzugang (Link)"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "The TCP/IP network access (link) layer combines OSI Layers 1 and 2; the internet layer maps to OSI Layer 3.",
+        "fr": "La couche accès réseau (liaison) de TCP/IP regroupe les couches 1 et 2 du modèle OSI ; la couche Internet correspond à la couche 3.",
+        "it": "Il livello di accesso alla rete (collegamento) di TCP/IP combina i livelli 1 e 2 OSI; il livello Internet corrisponde al livello 3.",
+        "de": "Die Netzzugangs- (Link-)Schicht von TCP/IP fasst OSI-Schicht 1 und 2 zusammen; die Internetschicht entspricht OSI-Schicht 3."
+      }
+    },
+    {
+      "id": "q18",
+      "question": {
+        "en": "Which statement about NAT is correct?",
+        "fr": "Quelle affirmation sur le NAT est correcte ?",
+        "it": "Quale affermazione sul NAT è corretta?",
+        "de": "Welche Aussage über NAT ist korrekt?"
+      },
+      "answers": [
+        {
+          "correct": true,
+          "text": {
+            "en": "It translates private IP addresses to public ones at the network boundary",
+            "fr": "Il traduit les adresses IP privées en adresses publiques à la frontière du réseau",
+            "it": "Traduce gli indirizzi IP privati in pubblici al confine della rete",
+            "de": "Es übersetzt private IP-Adressen an der Netzgrenze in öffentliche"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "It encrypts payloads between client and server",
+            "fr": "Il chiffre les charges utiles entre client et serveur",
+            "it": "Crittografa i payload tra client e server",
+            "de": "Es verschlüsselt Nutzdaten zwischen Client und Server"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "It assigns MAC addresses to new devices",
+            "fr": "Il attribue des adresses MAC aux nouveaux appareils",
+            "it": "Assegna indirizzi MAC ai nuovi dispositivi",
+            "de": "Es weist neuen Geräten MAC-Adressen zu"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "It resolves domain names for internal hosts",
+            "fr": "Il résout les noms de domaine pour les hôtes internes",
+            "it": "Risolve i nomi di dominio per gli host interni",
+            "de": "Es löst Domainnamen für interne Hosts auf"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "NAT rewrites source or destination addresses (and often ports) as traffic crosses the boundary, conserving public IPv4 addresses; it is not encryption.",
+        "fr": "Le NAT réécrit les adresses source ou destination (et souvent les ports) au passage de la frontière, ce qui économise les adresses IPv4 publiques ; ce n'est pas du chiffrement.",
+        "it": "Il NAT riscrive gli indirizzi di origine o destinazione (e spesso le porte) quando il traffico attraversa il confine, risparmiando indirizzi IPv4 pubblici; non è crittografia.",
+        "de": "NAT schreibt Quell- oder Zieladressen (und oft Ports) beim Überschreiten der Grenze um und spart öffentliche IPv4-Adressen; es ist keine Verschlüsselung."
+      }
+    },
+    {
+      "id": "q19",
+      "question": {
+        "en": "Which device forwards Ethernet frames based on MAC addresses?",
+        "fr": "Quel appareil transmet les trames Ethernet en fonction des adresses MAC ?",
+        "it": "Quale dispositivo inoltra i frame Ethernet in base agli indirizzi MAC?",
+        "de": "Welches Gerät leitet Ethernet-Frames anhand von MAC-Adressen weiter?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Hub",
+            "fr": "Concentrateur (hub)",
+            "it": "Hub",
+            "de": "Hub"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Switch",
+            "fr": "Commutateur (switch)",
+            "it": "Switch",
+            "de": "Switch"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Router",
+            "fr": "Routeur",
+            "it": "Router",
+            "de": "Router"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Modem",
+            "fr": "Modem",
+            "it": "Modem",
+            "de": "Modem"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "A switch learns MAC addresses and forwards each frame only to the relevant port; a hub repeats every frame to all ports, and a router works with IP addresses.",
+        "fr": "Un commutateur apprend les adresses MAC et transmet chaque trame uniquement vers le port concerné ; un concentrateur répète chaque trame sur tous les ports, et un routeur travaille avec les adresses IP.",
+        "it": "Uno switch apprende gli indirizzi MAC e inoltra ogni frame solo alla porta interessata; un hub ripete ogni frame su tutte le porte, mentre un router lavora con gli indirizzi IP.",
+        "de": "Ein Switch lernt MAC-Adressen und leitet jeden Frame nur an den passenden Port weiter; ein Hub wiederholt jeden Frame an alle Ports, und ein Router arbeitet mit IP-Adressen."
+      }
+    },
+    {
+      "id": "q20",
+      "question": {
+        "en": "A host with 192.168.1.10/24 sends a packet to 192.168.1.50. What does it do?",
+        "fr": "Un hôte en 192.168.1.10/24 envoie un paquet à 192.168.1.50. Que fait-il ?",
+        "it": "Un host con 192.168.1.10/24 invia un pacchetto a 192.168.1.50. Che cosa fa?",
+        "de": "Ein Host mit 192.168.1.10/24 sendet ein Paket an 192.168.1.50. Was tut er?"
+      },
+      "answers": [
+        {
+          "correct": false,
+          "text": {
+            "en": "Sends it to the default gateway",
+            "fr": "Il l'envoie à la passerelle par défaut",
+            "it": "Lo invia al gateway predefinito",
+            "de": "Er sendet es an das Standard-Gateway"
+          }
+        },
+        {
+          "correct": true,
+          "text": {
+            "en": "Sends it directly to the destination MAC address obtained via ARP",
+            "fr": "Il l'envoie directement à l'adresse MAC de destination obtenue via ARP",
+            "it": "Lo invia direttamente all'indirizzo MAC di destinazione ottenuto via ARP",
+            "de": "Er sendet es direkt an die per ARP ermittelte Ziel-MAC-Adresse"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Sends it to the DNS server",
+            "fr": "Il l'envoie au serveur DNS",
+            "it": "Lo invia al server DNS",
+            "de": "Er sendet es an den DNS-Server"
+          }
+        },
+        {
+          "correct": false,
+          "text": {
+            "en": "Broadcasts it to all IP networks",
+            "fr": "Il le diffuse à tous les réseaux IP",
+            "it": "Lo trasmette in broadcast a tutte le reti IP",
+            "de": "Er sendet es als Broadcast an alle IP-Netzwerke"
+          }
+        }
+      ],
+      "explanation": {
+        "en": "Both addresses are in 192.168.1.0/24, so the host ARPs for the destination MAC and sends the frame directly. The gateway is used only for destinations outside the subnet.",
+        "fr": "Les deux adresses sont dans 192.168.1.0/24 : l'hôte utilise ARP pour obtenir l'adresse MAC de destination et envoie la trame directement. La passerelle ne sert que pour les destinations hors du sous-réseau.",
+        "it": "Entrambi gli indirizzi sono in 192.168.1.0/24, quindi l'host usa ARP per ottenere l'indirizzo MAC di destinazione e invia il frame direttamente. Il gateway serve solo per destinazioni esterne alla subnet.",
+        "de": "Beide Adressen liegen in 192.168.1.0/24, daher ermittelt der Host die Ziel-MAC per ARP und sendet den Frame direkt. Das Gateway wird nur für Ziele außerhalb des Subnetzes genutzt."
+      }
+    }
+  ]
+}
