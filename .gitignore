@@ -7,3 +7,6 @@ build/
 # Drop-in .h5p files are local content, not source.
 library/*
 !library/.gitkeep
+
+# Personal Claude Code settings
+.claude/settings.local.json

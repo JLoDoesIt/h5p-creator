@@ -13,7 +13,7 @@
   "params": {
     "showCoverPage": true,
     "bookCover": {
-      "coverDescription": "<p>Set up VS Code, the OpenCode AI agent and the H5P skills, connect them to an OpenAI-compatible API, and build your first interactive activity from a simple request, in the Ulysseus style.</p><p><em>About 70 minutes. Windows, macOS and Linux. No prior experience with the terminal needed.</em></p>",
+      "coverDescription": "<p>Set up VS Code, an AI agent (OpenCode with an API key, or Claude Code with a Claude licence) and the H5P skills, and build your first interactive activity from a simple request, in the Ulysseus style.</p><p><em>About 70 minutes. Windows, macOS and Linux. No prior experience with the terminal needed.</em></p>",
       "coverMedium": {
         "library": "H5P.Image",
         "params": {
@@ -41,7 +41,7 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>What you will be able to do</h2><p>At the end of this book you will type a request such as <em>“Create a 10-question quiz on photosynthesis for 15-year-olds, in French”</em> and get a ready-to-use <code>.h5p</code> file that you can upload to Moodle or open in a local library.</p><h3>The five pieces</h3><ul><li><strong>VS Code</strong>: the free editor where everything happens.</li><li><strong>OpenCode</strong>: an AI agent that reads files, runs commands and follows instructions. It runs inside VS Code through the OpenCode extension.</li><li><strong>An OpenAI-compatible API</strong>: the language model that does the thinking. We use the Ulysseus AI endpoint; any OpenAI-compatible service works the same way.</li><li><strong>H5P skills</strong>: instruction packs that teach the agent how to build and check H5P packages (<code>h5p-author</code> and <code>h5p-verify</code>, from the open-source H5P Toolkit by Missing Elements).</li><li><strong>The Docker library</strong>: a small local website that lists and plays your <code>.h5p</code> files.</li></ul>"
+                  "text": "<h2>What you will be able to do</h2><p>At the end of this book you will type a request such as <em>“Create a 10-question quiz on photosynthesis for 15-year-olds, in French”</em> and get a ready-to-use <code>.h5p</code> file that you can upload to Moodle or open in a local library.</p><h3>The five pieces</h3><ul><li><strong>VS Code</strong>: the free editor where everything happens.</li><li><strong>An AI agent</strong>: a program that reads files, runs commands and follows instructions, inside VS Code. You use either <strong>OpenCode</strong> (path A) or <strong>Claude Code</strong> (path B).</li><li><strong>An AI model</strong>: it does the thinking. Path A: any OpenAI-compatible service with an API key, such as the Ulysseus AI endpoint. Path B: Claude, through your Claude licence.</li><li><strong>H5P skills</strong>: instruction packs that teach the agent how to build and check H5P packages (<code>h5p-author</code> and <code>h5p-verify</code>, from the open-source H5P Toolkit by Missing Elements).</li><li><strong>The Docker library</strong>: a small local website that lists and plays your <code>.h5p</code> files.</li></ul>"
                 }
               }
             },
@@ -57,7 +57,7 @@
                       "author": "Ulysseus"
                     }
                   },
-                  "alt": "1: you write a request in VS Code. 2: OpenCode sends it to the Ulysseus AI API and gets answers. 3: the agent uses the H5P skills. 4: the skills produce a .h5p file. 5: you open the file in the Docker library at localhost:8080/library."
+                  "alt": "1: you write a request in VS Code. 2: the agent (OpenCode or Claude Code) sends it to the AI model and gets answers. 3: the agent uses the H5P skills. 4: the skills produce a .h5p file. 5: you open the file in the Docker library at localhost:8080/library."
                 }
               }
             },
@@ -66,6 +66,14 @@
                 "library": "H5P.AdvancedText",
                 "params": {
                   "text": "<h3>Why skills matter</h3><p>A language model alone can write the text of a quiz, but an <code>.h5p</code> file is a zip archive with a strict structure and bundled code libraries. The <code>h5p-author</code> skill makes the agent write a short description of the activity, then a tested tool builds the real package. <code>h5p-verify</code> then plays it in a browser to check that it works.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Choose your path</h3><p>Two kinds of access to an AI model are covered. Most chapters are the same for both; chapters 4 to 6 are not.</p><ul><li><strong>Path A: you have an API key</strong> for an OpenAI-compatible service, such as the Ulysseus AI endpoint. You use <strong>OpenCode</strong>. Follow chapters 4 and 5, then skip chapter 6.</li><li><strong>Path B: you have a paid Claude licence</strong> (Claude Pro, Max, Team or Enterprise, personal or from your institution). You use <strong>Claude Code</strong>, Anthropic’s own agent. Skip chapters 4 and 5 and go to chapter 6.</li></ul><p>Not sure? Ask whoever gave you access. You can also set up both: the H5P skills and the Ulysseus style work with either agent.</p>"
                 }
               }
             },
@@ -125,6 +133,43 @@
                   "behaviour": {
                     "feedbackOnCorrect": "Correct: any OpenAI-compatible endpoint works; only the address, key and model name change.",
                     "feedbackOnWrong": "Not quite: any OpenAI-compatible endpoint works; only the address, key and model name change."
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Which path?"
+                },
+                "params": {
+                  "question": "Your institution gave you a Claude Team licence and no API key. Which path do you follow?",
+                  "answers": [
+                    {
+                      "text": "Path B: Claude Code, signed in with your Claude account",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes: skip chapters 4 and 5 and go to chapter 6."
+                      }
+                    },
+                    {
+                      "text": "Path A: OpenCode, signed in with your Claude account",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: Anthropic does not allow Claude licences in third-party tools such as OpenCode. Use Claude Code."
+                      }
+                    },
+                    {
+                      "text": "Neither: you must buy an API key first",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No need: a paid Claude licence includes Claude Code."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
                   }
                 }
               }
@@ -411,7 +456,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "4. Install OpenCode and its VS Code extension"
+          "title": "4. Path A: install OpenCode and its VS Code extension"
         },
         "params": {
           "content": [
@@ -419,7 +464,7 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>The OpenCode agent</h2><p>OpenCode has two parts: the <strong>command-line program</strong> (the agent itself) and the <strong>VS Code extension</strong>, which opens it beside your files with one shortcut.</p><h3>Step 1: install the program</h3><p>In a VS Code terminal, on any operating system:</p><pre><code>npm install -g @opencode/cli</code></pre><p>Then check it:</p><pre><code>opencode --version</code></pre><p>It should print <code>v2.x</code>. On macOS and Linux, if <code>npm install -g</code> fails with a permission error, use the official script instead:</p><pre><code>curl -fsSL https://opencode.ai/v2/install | bash</code></pre><h3>Step 2: install the extension</h3><ol><li>In VS Code, open the <strong>Extensions</strong> view (<code>Ctrl+Shift+X</code>, or <code>Cmd+Shift+X</code> on macOS).</li><li>Search for <strong>OpenCode</strong> and click <strong>Install</strong>.</li><li>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code> on macOS): OpenCode opens in a split terminal.</li></ol><p><code>Ctrl+Shift+Esc</code> (<code>Cmd+Shift+Esc</code>) starts a new session. You can also type <code>opencode</code> in any terminal.</p><p><strong>Note:</strong> OpenCode is not useful yet: it does not know which AI model to use. That is the next chapter.</p>"
+                  "text": "<p><em>Path A: you have an API key. With a Claude licence, go to chapter 6.</em></p><h2>The OpenCode agent</h2><p>OpenCode has two parts: the <strong>command-line program</strong> (the agent itself) and the <strong>VS Code extension</strong>, which opens it beside your files with one shortcut.</p><h3>Step 1: install the program</h3><p>In a VS Code terminal, on any operating system:</p><pre><code>npm install -g @opencode/cli</code></pre><p>Then check it:</p><pre><code>opencode --version</code></pre><p>It should print <code>v2.x</code>. On macOS and Linux, if <code>npm install -g</code> fails with a permission error, use the official script instead:</p><pre><code>curl -fsSL https://opencode.ai/v2/install | bash</code></pre><h3>Step 2: install the extension</h3><ol><li>In VS Code, open the <strong>Extensions</strong> view (<code>Ctrl+Shift+X</code>, or <code>Cmd+Shift+X</code> on macOS).</li><li>Search for <strong>OpenCode</strong> and click <strong>Install</strong>.</li><li>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code> on macOS): OpenCode opens in a split terminal.</li></ol><p><code>Ctrl+Shift+Esc</code> (<code>Cmd+Shift+Esc</code>) starts a new session. You can also type <code>opencode</code> in any terminal.</p><p><strong>Note:</strong> OpenCode is not useful yet: it does not know which AI model to use. That is the next chapter.</p>"
                 }
               }
             },
@@ -482,7 +527,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "5. Connect an OpenAI-compatible API"
+          "title": "5. Path A: connect an OpenAI-compatible API"
         },
         "params": {
           "content": [
@@ -490,7 +535,7 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>Tell OpenCode which model to use</h2><p>You need three pieces of information from your AI provider:</p><ul><li>the <strong>address</strong> of the API, ending with <code>/v1</code>: <code>https://ai.ulysseus.eu/api/v1</code></li><li>the <strong>model ID</strong>: <code>UNICA-qwen-3.8-27b</code></li><li>your personal <strong>API key</strong>, a long secret string. Get it from your provider; treat it like a password.</li></ul><h3>Step 1: store your key in an environment variable</h3><p>This keeps the key out of configuration files you might share. Replace <code>YOUR_API_KEY</code> with your key.</p>"
+                  "text": "<p><em>Path A: you have an API key. With a Claude licence, go to chapter 6.</em></p><h2>Tell OpenCode which model to use</h2><p>You need three pieces of information from your AI provider:</p><ul><li>the <strong>address</strong> of the API, ending with <code>/v1</code>: <code>https://ai.ulysseus.eu/api/v1</code></li><li>the <strong>model ID</strong>: <code>UNICA-qwen-3.8-27b</code></li><li>your personal <strong>API key</strong>, a long secret string. Get it from your provider; treat it like a password.</li></ul><h3>Step 1: store your key in an environment variable</h3><p>This keeps the key out of configuration files you might share. Replace <code>YOUR_API_KEY</code> with your key.</p>"
                 }
               }
             },
@@ -611,6 +656,14 @@
                   }
                 }
               }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<p><strong>Next:</strong> path A continues with chapter 7. Chapter 6 is for Claude licences; skip it.</p>"
+                }
+              }
             }
           ]
         }
@@ -618,7 +671,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "6. Install the H5P skills"
+          "title": "6. Path B: Claude Code with your Claude licence"
         },
         "params": {
           "content": [
@@ -626,7 +679,105 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>Teach the agent H5P</h2><p>Skills are folders of instructions that the agent reads when a task matches them. Install two skills from the open-source H5P Toolkit (github.com/missing-elements/h5p-toolkit):</p><ul><li><code>h5p-author</code>: creates or changes <code>.h5p</code> activities (quizzes, interactive books, drag the words, flash cards and about 30 other types).</li><li><code>h5p-verify</code>: plays a package in a hidden browser to check that it works.</li></ul><p>In a VS Code terminal, on any operating system:</p><pre><code>npx skills add missing-elements/h5p-toolkit --skill h5p-author h5p-verify --agent opencode --global</code></pre><p>Answer <em>yes</em> if <code>npx</code> asks to install the <code>skills</code> package. <code>--global</code> installs the skills for all your projects, in <code>~/.config/opencode/skills/</code>.</p><h3>Check</h3><pre><code>npx skills list --global</code></pre><p>You should see <code>h5p-author</code> and <code>h5p-verify</code>. Then open a <strong>new</strong> OpenCode session (<code>Ctrl+Shift+Esc</code>) and ask: <em>Which skills do you have?</em></p><h3>Optional: preview H5P files in VS Code</h3><p>The <strong>H5P Preview</strong> extension (by Missing Elements, in the Extensions view) opens a <code>.h5p</code> file directly in VS Code.</p><p>To get new versions of the skills later:</p><pre><code>npx skills update --global</code></pre>"
+                  "text": "<p><em>Path B: you have a paid Claude licence. With an API key, skip this chapter and go to chapter 7.</em></p><h2>Claude Code, Anthropic’s own agent</h2><p>A paid Claude plan (Pro, Max, Team or Enterprise) includes <strong>Claude Code</strong>, an AI agent that does the same job as OpenCode: it reads files, runs commands and uses skills. You sign in with your Claude account: no API key, no configuration file. The free Claude plan does not include Claude Code.</p><h3>Why not OpenCode with my Claude licence?</h3><p>Anthropic does not allow Claude subscriptions to be used in third-party tools such as OpenCode, and OpenCode has removed that option. Tutorials or plugins that promise otherwise go against Anthropic’s terms and can stop working at any time. Claude Code is the supported way.</p><h3>Step 1: install the extension</h3><ol><li>In VS Code, open the <strong>Extensions</strong> view (<code>Ctrl+Shift+X</code>, or <code>Cmd+Shift+X</code> on macOS).</li><li>Search for <strong>Claude Code</strong>, check that the publisher is <strong>Anthropic</strong>, and click <strong>Install</strong>.</li></ol><p>The extension contains everything it needs: no separate program to install.</p><h3>Step 2: open Claude Code</h3><p>Click the <strong>spark icon</strong> (✻) in the top-right corner of the editor (it appears when a file is open) or in the left sidebar. You can also click <strong>✻ Claude Code</strong> in the status bar at the bottom right.</p><h3>Step 3: sign in</h3><ol><li>The first time, a sign-in screen appears: click <strong>Sign in</strong>.</li><li>Your browser opens. Log in with the Claude account that holds your licence (with an institutional licence, use your institution’s login) and authorise access.</li><li>Come back to VS Code: the Claude Code panel is ready.</li></ol><h3>Step 4: test it</h3><p>In the panel, write <em>Hello, which model are you?</em> An answer means everything works.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "Optional: Claude Code in the terminal",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>The panel is all you need for this course. To type <code>claude</code> in a terminal as well, install the command-line version:</p><p><strong>Windows (PowerShell)</strong></p><pre><code>irm https://claude.ai/install.ps1 | iex</code></pre><p><strong>macOS / Linux</strong></p><pre><code>curl -fsSL https://claude.ai/install.sh | bash</code></pre><p>Open a new terminal and check with <code>claude --version</code>.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Privacy and usage limits",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ul><li>Your requests and the files Claude Code reads are processed by Anthropic under the terms of your plan. With an institutional licence, your institution’s agreement applies. Do not put personal data about students in your requests.</li><li>Each plan has usage limits. If you reach one, Claude Code tells you when you can continue. Short conversations, one per activity, use less.</li></ul>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Claude licence in OpenCode"
+                },
+                "params": {
+                  "question": "You can sign in to OpenCode with your Claude licence instead of an API key.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: Anthropic does not allow it. With a Claude licence, use Claude Code.",
+                    "feedbackOnWrong": "No: Anthropic does not allow Claude licences in third-party tools. With a Claude licence, use Claude Code."
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Open Claude Code"
+                },
+                "params": {
+                  "question": "How do you open Claude Code in VS Code?",
+                  "answers": [
+                    {
+                      "text": "Click the spark icon (✻) in the top-right corner of the editor or in the left sidebar",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes, or click ✻ Claude Code in the status bar."
+                      }
+                    },
+                    {
+                      "text": "Press <code>Ctrl+Esc</code>",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "That is the OpenCode shortcut (path A)."
+                      }
+                    },
+                    {
+                      "text": "Edit <code>opencode.jsonc</code>",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: path B needs no configuration file, only a sign-in."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "7. Install the H5P skills"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Teach the agent H5P</h2><p>Skills are folders of instructions that the agent reads when a task matches them. Install two skills from the open-source H5P Toolkit (github.com/missing-elements/h5p-toolkit):</p><ul><li><code>h5p-author</code>: creates or changes <code>.h5p</code> activities (quizzes, interactive books, drag the words, flash cards and about 30 other types).</li><li><code>h5p-verify</code>: plays a package in a hidden browser to check that it works.</li></ul><p>In a VS Code terminal, on any operating system, run the command for your path.</p><p><strong>Path A (OpenCode)</strong></p><pre><code>npx skills add missing-elements/h5p-toolkit --skill h5p-author h5p-verify --agent opencode --global</code></pre><p><strong>Path B (Claude Code)</strong></p><pre><code>npx skills add missing-elements/h5p-toolkit --skill h5p-author h5p-verify --agent claude-code --global</code></pre><p>Answer <em>yes</em> if <code>npx</code> asks to install the <code>skills</code> package. <code>--global</code> installs the skills for all your projects: in <code>~/.config/opencode/skills/</code> for OpenCode, in <code>~/.claude/skills/</code> for Claude Code.</p><h3>Check</h3><pre><code>npx skills list --global</code></pre><p>You should see <code>h5p-author</code> and <code>h5p-verify</code>. Then start a <strong>new</strong> conversation with your agent (OpenCode: <code>Ctrl+Shift+Esc</code>; Claude Code: a new conversation in its panel) and ask: <em>Which skills do you have?</em></p><h3>Optional: preview H5P files in VS Code</h3><p>The <strong>H5P Preview</strong> extension (by Missing Elements, in the Extensions view) opens a <code>.h5p</code> file directly in VS Code.</p><p>To get new versions of the skills later:</p><pre><code>npx skills update --global</code></pre>"
                 }
               }
             },
@@ -638,7 +789,7 @@
                 },
                 "params": {
                   "taskDescription": "Put the setup steps in the right order. Drag each step to its number.",
-                  "textField": "1. *Install VS Code, Node.js, Git, Docker and the test engine.*\n2. *Install the opencode program and the OpenCode extension.*\n3. *Store your API key in an environment variable.*\n4. *Write opencode.jsonc with the provider and model.*\n5. *Install the h5p-author and h5p-verify skills.*\n6. *Clone h5p-creator, open it and ask for an activity.*"
+                  "textField": "1. *Install VS Code, Node.js, Git, Docker and the test engine.*\n2. *Install your agent, OpenCode or Claude Code.*\n3. *Connect it to a model with an API key or your Claude sign-in.*\n4. *Install the h5p-author and h5p-verify skills.*\n5. *Clone h5p-creator and open it in VS Code.*\n6. *Ask the agent for an activity.*"
                 }
               }
             },
@@ -649,7 +800,7 @@
                   "title": "Global install"
                 },
                 "params": {
-                  "question": "With <code>--global</code>, the skills are available in every folder you open with OpenCode.",
+                  "question": "With <code>--global</code>, the skills are available in every folder you open with your agent.",
                   "correct": "true",
                   "behaviour": {
                     "feedbackOnCorrect": "Right: they are installed in your user folder, not in one project.",
@@ -664,7 +815,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "7. Build your own activity"
+          "title": "8. Build your own activity"
         },
         "params": {
           "content": [
@@ -672,7 +823,7 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>Your first activity</h2><h3>Step 1: get the h5p-creator project (once)</h3><p>This project holds the Ulysseus design essentials and the local H5P library. Work inside it: the agent then applies the Ulysseus style automatically. In a VS Code terminal, go to the folder where you keep your work and run:</p><pre><code>git clone https://github.com/JLoDoesIt/h5p-creator.git</code></pre><p>Open the new <code>h5p-creator</code> folder in VS Code (<em>File → Open Folder</em>).</p><h3>Step 2: ask for an activity</h3><p>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code>) to open OpenCode, copy the template below, fill in the brackets and send it.</p><h3>Request template</h3><pre><code>Using the h5p-author skill, create an H5P activity for\n[level, e.g. first-year bachelor students] on [topic].\nLanguage: [English / French / Italian / German].\nType: [quiz / drag the words / flash cards / interactive book /\n       ask me which type fits].\n[Number] questions, each with feedback that explains the answer.\nBase the content on these notes:\n[paste your lesson notes, key facts or learning objectives]\nSave it as library/[name].h5p and verify it.</code></pre><h3>What happens next</h3><ul><li>The agent may ask which content type you want: answer in plain words.</li><li>OpenCode asks your permission before running commands such as <code>npx @missing-elements/h5p-author</code>. Read the command and allow it.</li><li>When it has finished, you get a <code>.h5p</code> file in <code>library/</code>, a <code>.source.json</code> file (the editable description) and a screenshot of the test.</li></ul><h3>The Ulysseus style, built in</h3><p>The project contains <code>brand/ulysseus/BRAND.md</code> (colours, fonts, voice, logo rules) and a project skill, <code>ulysseus-h5p-style</code>, that the agent follows: Dark Blue <code>#312a63</code> as the main colour, Coral accents, British English, no emoji, Ulysseus as author under CC BY 4.0. Open <code>BRAND.md</code> to see the essentials yourself.</p><h3>Improve it in conversation</h3><ul><li><em>“Question 3 is ambiguous; rewrite it.”</em></li><li><em>“Add three harder questions at the end.”</em></li><li><em>“Make a French version of this activity.”</em></li><li><em>“Turn this quiz into an interactive book with a short explanation before each question.”</em></li></ul>"
+                  "text": "<h2>Your first activity</h2><h3>Step 1: get the h5p-creator project (once)</h3><p>This project holds the Ulysseus design essentials and the local H5P library. Work inside it: the agent then applies the Ulysseus style automatically. In a VS Code terminal, go to the folder where you keep your work and run:</p><pre><code>git clone https://github.com/JLoDoesIt/h5p-creator.git</code></pre><p>Open the new <code>h5p-creator</code> folder in VS Code (<em>File → Open Folder</em>).</p><h3>Step 2: ask for an activity</h3><p>Open your agent: <strong>OpenCode</strong> with <code>Ctrl+Esc</code> (<code>Cmd+Esc</code> on macOS), or <strong>Claude Code</strong> with the spark icon (✻). Copy the template below, fill in the brackets and send it.</p><h3>Request template</h3><pre><code>Using the h5p-author skill, create an H5P activity for\n[level, e.g. first-year bachelor students] on [topic].\nLanguage: [English / French / Italian / German].\nType: [quiz / drag the words / flash cards / interactive book /\n       ask me which type fits].\n[Number] questions, each with feedback that explains the answer.\nBase the content on these notes:\n[paste your lesson notes, key facts or learning objectives]\nSave it as library/[name].h5p and verify it.</code></pre><h3>What happens next</h3><ul><li>The agent may ask which content type you want: answer in plain words.</li><li>The agent asks your permission before running commands such as <code>npx @missing-elements/h5p-author</code>. Read the command and allow it.</li><li>When it has finished, you get a <code>.h5p</code> file in <code>library/</code>, a <code>.source.json</code> file (the editable description) and a screenshot of the test.</li></ul><h3>The Ulysseus style, built in</h3><p>The project contains <code>brand/ulysseus/BRAND.md</code> (colours, fonts, voice, logo rules) and a project skill, <code>ulysseus-h5p-style</code>, that the agent follows: Dark Blue <code>#312a63</code> as the main colour, Coral accents, British English, no emoji, Ulysseus as author under CC BY 4.0. Open <code>BRAND.md</code> to see the essentials yourself.</p><h3>Improve it in conversation</h3><ul><li><em>“Question 3 is ambiguous; rewrite it.”</em></li><li><em>“Add three harder questions at the end.”</em></li><li><em>“Make a French version of this activity.”</em></li><li><em>“Turn this quiz into an interactive book with a short explanation before each question.”</em></li></ul>"
                 }
               }
             },
@@ -682,11 +833,11 @@
                 "params": {
                   "panels": [
                     {
-                      "title": "Tips for working with a mid-size model",
+                      "title": "Tips for working with an AI model",
                       "content": {
                         "library": "H5P.AdvancedText",
                         "params": {
-                          "text": "<ul><li><strong>Give it the content.</strong> Paste your notes: the model then rewrites your facts instead of inventing them.</li><li><strong>Check every fact.</strong> You are the teacher: read every question and every answer before using it with students.</li><li><strong>One change at a time.</strong> Short, precise requests work better than long lists.</li><li><strong>Name the skill.</strong> Start with <em>Using the h5p-author skill</em>. If the agent tries to write the zip itself, stop it and remind it to use the skill.</li><li><strong>Start a new session</strong> (<code>Ctrl+Shift+Esc</code>) for a new activity: a long conversation makes the model slower and less precise.</li></ul>"
+                          "text": "<ul><li><strong>Mid-size models (path A) need more guidance</strong> than Claude (path B), but the advice below helps with both.</li><li><strong>Give it the content.</strong> Paste your notes: the model then rewrites your facts instead of inventing them.</li><li><strong>Check every fact.</strong> You are the teacher: read every question and every answer before using it with students.</li><li><strong>One change at a time.</strong> Short, precise requests work better than long lists.</li><li><strong>Name the skill.</strong> Start with <em>Using the h5p-author skill</em>. If the agent tries to write the zip itself, stop it and remind it to use the skill.</li><li><strong>Start a new conversation</strong> for each new activity (OpenCode: <code>Ctrl+Shift+Esc</code>; Claude Code: a new conversation in its panel): a long conversation makes the model slower and less precise.</li></ul>"
                         }
                       }
                     }
@@ -753,7 +904,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "8. See your activity in the library"
+          "title": "9. See your activity in the library"
         },
         "params": {
           "content": [
@@ -761,7 +912,7 @@
               "content": {
                 "library": "H5P.AdvancedText",
                 "params": {
-                  "text": "<h2>Run the local H5P library</h2><p>The <em>h5p-creator</em> project you cloned in chapter 7 contains a small website, run by Docker, that lists and plays every <code>.h5p</code> file in its <code>library</code> folder. Make sure Docker Desktop is running (Windows, macOS).</p><h3>Step 1: start it</h3><p>In a VS Code terminal opened in the <code>h5p-creator</code> folder:</p><pre><code>docker compose up --build -d</code></pre><p>The first start takes a few minutes. Then open <code>http://localhost:8080/library/</code> in your browser.</p><h3>Step 2: show new activities</h3><p>Your activity is already in <code>library/</code> if you asked the agent to save it there; otherwise copy the <code>.h5p</code> file into that folder. Then restart the container so it reads the folder again:</p><pre><code>docker compose restart</code></pre><p>Reload <code>http://localhost:8080/library/</code>: your activity is in the list. Click it to play it.</p><h3>Good to know</h3><ul><li>The folder is read only at start-up: restart after each new or removed file.</li><li>Port 8080 already used? Start with another port: <code>H5P_PORT=9090 docker compose up -d</code> (macOS/Linux) or <code>$env:H5P_PORT=9090; docker compose up -d</code> (PowerShell).</li><li>Stop the library with <code>docker compose down</code>.</li><li>The same <code>.h5p</code> file can be uploaded to Moodle 4.5 or later (content bank or H5P activity): it contains all its libraries.</li></ul>"
+                  "text": "<h2>Run the local H5P library</h2><p>The <em>h5p-creator</em> project you cloned in chapter 8 contains a small website, run by Docker, that lists and plays every <code>.h5p</code> file in its <code>library</code> folder. Make sure Docker Desktop is running (Windows, macOS).</p><h3>Step 1: start it</h3><p>In a VS Code terminal opened in the <code>h5p-creator</code> folder:</p><pre><code>docker compose up --build -d</code></pre><p>The first start takes a few minutes. Then open <code>http://localhost:8080/library/</code> in your browser.</p><h3>Step 2: show new activities</h3><p>Your activity is already in <code>library/</code> if you asked the agent to save it there; otherwise copy the <code>.h5p</code> file into that folder. Then restart the container so it reads the folder again:</p><pre><code>docker compose restart</code></pre><p>Reload <code>http://localhost:8080/library/</code>: your activity is in the list. Click it to play it.</p><h3>Good to know</h3><ul><li>The folder is read only at start-up: restart after each new or removed file.</li><li>Port 8080 already used? Start with another port: <code>H5P_PORT=9090 docker compose up -d</code> (macOS/Linux) or <code>$env:H5P_PORT=9090; docker compose up -d</code> (PowerShell).</li><li>Stop the library with <code>docker compose down</code>.</li><li>The same <code>.h5p</code> file can be uploaded to Moodle 4.5 or later (content bank or H5P activity): it contains all its libraries.</li></ul>"
                 }
               }
             },
@@ -799,7 +950,7 @@
       {
         "library": "H5P.Column",
         "metadata": {
-          "title": "9. Troubleshooting"
+          "title": "10. Troubleshooting"
         },
         "params": {
           "content": [
@@ -817,7 +968,7 @@
                 "params": {
                   "panels": [
                     {
-                      "title": "“command not found” (node, npm, opencode, git, docker)",
+                      "title": "“command not found” (node, npm, opencode, claude, git, docker)",
                       "content": {
                         "library": "H5P.AdvancedText",
                         "params": {
@@ -862,11 +1013,29 @@
                       }
                     },
                     {
+                      "title": "Claude Code (path B): cannot sign in or “no access”",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Claude Code needs a paid plan: Pro, Max, Team or Enterprise. The free plan does not include it. With an institutional licence, check that you sign in with the institution’s account, and ask your administrator whether Claude Code is enabled for your seat. To switch accounts, type <code>/logout</code> in the Claude Code panel, then sign in again.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Claude Code (path B): usage limit reached",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Your plan has usage limits. Claude Code shows when you can continue. Keep one short conversation per activity and avoid pasting very long documents.</p>"
+                        }
+                      }
+                    },
+                    {
                       "title": "The agent does not use the H5P skills",
                       "content": {
                         "library": "H5P.AdvancedText",
                         "params": {
-                          "text": "<p>Run <code>npx skills list --global</code>. If the skills are missing, install them again (chapter 6). Start a <strong>new</strong> OpenCode session, and begin your request with <em>Using the h5p-author skill</em>.</p>"
+                          "text": "<p>Run <code>npx skills list --global</code>. If the skills are missing, install them again with the command for your agent (chapter 7: <code>--agent opencode</code> or <code>--agent claude-code</code>). Start a <strong>new</strong> conversation, and begin your request with <em>Using the h5p-author skill</em>.</p>"
                         }
                       }
                     },
@@ -884,7 +1053,7 @@
                       "content": {
                         "library": "H5P.AdvancedText",
                         "params": {
-                          "text": "<p>Start Docker Desktop and wait until it says <em>running</em>. On Linux, check that you added your user to the <code>docker</code> group and logged in again. If port 8080 is taken, use another one with <code>H5P_PORT</code> (chapter 8).</p>"
+                          "text": "<p>Start Docker Desktop and wait until it says <em>running</em>. On Linux, check that you added your user to the <code>docker</code> group and logged in again. If port 8080 is taken, use another one with <code>H5P_PORT</code> (chapter 9).</p>"
                         }
                       }
                     },

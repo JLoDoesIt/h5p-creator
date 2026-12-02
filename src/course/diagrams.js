@@ -21,8 +21,8 @@ const T = {
   en: {
     tTitle: 'Reading a terminal', tPrompt: 'prompt: ready for your command', tCmd: 'your command, then press Enter', tOut: 'the answer', tDone: 'prompt again: finished, ready for the next one', tWin: 'Windows PowerShell', tMac: 'macOS / Linux: the prompt ends with % or $ instead of >',
     coverTitle: 'Create H5P activities with AI',
-    you: 'You', prompt: 'write a request', ext: 'OpenCode extension', agent: 'AI agent',
-    api: 'Ulysseus AI API', model: 'language model', skills: 'H5P skills',
+    you: 'You', prompt: 'write a request', ext: 'OpenCode or Claude Code', agent: 'AI agent',
+    api: 'AI model', model: 'Ulysseus API or Claude', skills: 'H5P skills',
     file: 'your activity', lib: 'Docker library', step: 'Step',
     cfgTitle: 'opencode.jsonc: what each line means',
     cId: 'provider ID: the name you choose', cEnv: 'environment variable that holds your key',
@@ -32,8 +32,8 @@ const T = {
   fr: {
     tTitle: 'Lire un terminal', tPrompt: 'invite : prêt pour votre commande', tCmd: 'votre commande, puis Entrée', tOut: 'la réponse', tDone: 'invite à nouveau : terminé, prêt pour la suite', tWin: 'Windows PowerShell', tMac: 'macOS / Linux : l’invite finit par % ou $ au lieu de >',
     coverTitle: 'Créer des activités H5P avec l’IA',
-    you: 'Vous', prompt: 'écrivez une demande', ext: 'Extension OpenCode', agent: 'agent IA',
-    api: 'API Ulysseus AI', model: 'modèle de langage', skills: 'skills H5P',
+    you: 'Vous', prompt: 'écrivez une demande', ext: 'OpenCode ou Claude Code', agent: 'agent IA',
+    api: 'Modèle d’IA', model: 'API Ulysseus ou Claude', skills: 'skills H5P',
     file: 'votre activité', lib: 'Bibliothèque Docker', step: 'Étape',
     cfgTitle: 'opencode.jsonc : le rôle de chaque ligne',
     cId: 'ID du fournisseur : nom de votre choix', cEnv: 'variable d’environnement qui contient la clé',
@@ -43,8 +43,8 @@ const T = {
   it: {
     tTitle: 'Leggere un terminale', tPrompt: 'prompt: pronto per il tuo comando', tCmd: 'il tuo comando, poi premi Invio', tOut: 'la risposta', tDone: 'di nuovo il prompt: finito, pronto per il prossimo', tWin: 'Windows PowerShell', tMac: 'macOS / Linux: il prompt finisce con % o $ invece di >',
     coverTitle: 'Creare attività H5P con l’IA',
-    you: 'Tu', prompt: 'scrivi una richiesta', ext: 'Estensione OpenCode', agent: 'agente IA',
-    api: 'API Ulysseus AI', model: 'modello linguistico', skills: 'skill H5P',
+    you: 'Tu', prompt: 'scrivi una richiesta', ext: 'OpenCode o Claude Code', agent: 'agente IA',
+    api: 'Modello IA', model: 'API Ulysseus o Claude', skills: 'skill H5P',
     file: 'la tua attività', lib: 'Libreria Docker', step: 'Passo',
     cfgTitle: 'opencode.jsonc: a cosa serve ogni riga',
     cId: 'ID del provider: un nome a tua scelta', cEnv: 'variabile d’ambiente che contiene la chiave',
@@ -54,8 +54,8 @@ const T = {
   de: {
     tTitle: 'Ein Terminal lesen', tPrompt: 'Eingabeaufforderung: bereit für Ihren Befehl', tCmd: 'Ihr Befehl, dann Eingabetaste', tOut: 'die Antwort', tDone: 'wieder die Eingabeaufforderung: fertig', tWin: 'Windows PowerShell', tMac: 'macOS / Linux: Die Aufforderung endet mit % oder $ statt >',
     coverTitle: 'H5P-Aktivitäten mit KI erstellen',
-    you: 'Sie', prompt: 'Anfrage schreiben', ext: 'OpenCode-Erweiterung', agent: 'KI-Agent',
-    api: 'Ulysseus-AI-API', model: 'Sprachmodell', skills: 'H5P-Skills',
+    you: 'Sie', prompt: 'Anfrage schreiben', ext: 'OpenCode oder Claude Code', agent: 'KI-Agent',
+    api: 'KI-Modell', model: 'Ulysseus-API oder Claude', skills: 'H5P-Skills',
     file: 'Ihre Aktivität', lib: 'Docker-Bibliothek', step: 'Schritt',
     cfgTitle: 'opencode.jsonc: was jede Zeile bedeutet',
     cId: 'Anbieter-ID: frei wählbarer Name', cEnv: 'Umgebungsvariable mit Ihrem Schlüssel',

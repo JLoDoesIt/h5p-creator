@@ -1,9 +1,15 @@
 # Create H5P activities with AI
 
-**A self-paced course for Ulysseus teachers.** In about 70 minutes you set up VS Code, the
-OpenCode AI agent and the H5P skills, connect them to the Ulysseus AI service, and build your
-first interactive activity (a quiz, flash cards, an interactive book…) from a simple request,
-in the Ulysseus style. No prior experience with the terminal needed.
+**A self-paced course for Ulysseus teachers.** In about 70 minutes you set up VS Code, an AI
+agent and the H5P skills, and build your first interactive activity (a quiz, flash cards, an
+interactive book…) from a simple request, in the Ulysseus style. No prior experience with the
+terminal needed.
+
+Two ways to access an AI model are covered:
+
+- **Path A, an API key** (for example for the Ulysseus AI service): you use **OpenCode**.
+- **Path B, a paid Claude licence** (Pro, Max, Team or Enterprise): you use **Claude Code**.
+  Claude licences cannot be used in OpenCode: Anthropic does not allow it.
 
 ## Start the course
 
@@ -39,15 +45,16 @@ use this library at the end of the course anyway.
 
 ## What the course covers
 
-1. How the pieces fit together: VS Code, OpenCode, an OpenAI-compatible API, H5P skills
+1. How the pieces fit together, and which path is yours
 2. The terminal: a five-minute introduction
 3. Install the prerequisites (Windows, macOS, Linux)
-4. Install OpenCode and its VS Code extension
-5. Connect an OpenAI-compatible API (with your API key)
-6. Install the H5P skills (`h5p-author`, `h5p-verify`)
-7. Build your own activity
-8. See your activity in the library
-9. Troubleshooting
+4. Path A: install OpenCode and its VS Code extension
+5. Path A: connect an OpenAI-compatible API (with your API key)
+6. Path B: Claude Code with your Claude licence
+7. Install the H5P skills (`h5p-author`, `h5p-verify`)
+8. Build your own activity
+9. See your activity in the library
+10. Troubleshooting
 
 Each chapter has short exercises to check yourself. Nothing is graded.
 
@@ -55,7 +62,7 @@ Each chapter has short exercises to check yourself. Nothing is graded.
 
 ## After the course: working in this repository
 
-Chapter 7 asks you to clone this repository and work inside it. Here is what you get.
+Chapter 8 asks you to clone this repository and work inside it. Here is what you get.
 
 ### Your activities and the local library
 
@@ -78,7 +85,8 @@ Your activities are listed at <http://localhost:8080/library/>. Another port:
 
 ### The Ulysseus style, applied automatically
 
-When OpenCode builds H5P content in this folder, it follows the Ulysseus design system:
+When OpenCode or Claude Code builds H5P content in this folder, it follows the Ulysseus
+design system:
 Dark Blue `#312a63` as the main colour, Coral accents, Montserrat, British English, no
 emoji, Ulysseus as author under CC BY 4.0.
 
@@ -86,8 +94,9 @@ emoji, Ulysseus as author under CC BY 4.0.
 | --- | --- |
 | [`brand/ulysseus/BRAND.md`](brand/ulysseus/BRAND.md) | Brand essentials for H5P content: name, voice, colours, type, logo and icon rules. Worth a read. |
 | [`brand/ulysseus/tokens.json`](brand/ulysseus/tokens.json) | The full token set of the Ulysseus design system |
-| [`.agents/skills/ulysseus-h5p-style/SKILL.md`](.agents/skills/ulysseus-h5p-style/SKILL.md) | Project skill: how the agent applies the brand to H5P sources and images |
-| [`AGENTS.md`](AGENTS.md) | Project instructions OpenCode reads in this folder |
+| [`.agents/skills/ulysseus-h5p-style/SKILL.md`](.agents/skills/ulysseus-h5p-style/SKILL.md) | Project skill for OpenCode: how the agent applies the brand to H5P sources and images |
+| [`.claude/skills/ulysseus-h5p-style/SKILL.md`](.claude/skills/ulysseus-h5p-style/SKILL.md) | The same skill for Claude Code (keep both files identical) |
+| [`AGENTS.md`](AGENTS.md), [`CLAUDE.md`](CLAUDE.md) | Project instructions for the agents (`CLAUDE.md` imports `AGENTS.md`) |
 
 ### An example to learn from
 
@@ -185,8 +194,8 @@ src/course/                  course sources (h5p-author), diagrams.js, media/
 src/quiz.json, src/ui.json   network quiz content
 src/preview/, src/library/   quiz preview page and library page
 brand/ulysseus/              Ulysseus brand essentials and tokens
-.agents/skills/              project skill: Ulysseus style for H5P
-AGENTS.md                    instructions for AI agents in this folder
+.agents/skills/, .claude/skills/  project skill: Ulysseus style (OpenCode, Claude Code)
+AGENTS.md, CLAUDE.md         instructions for AI agents in this folder
 index.js                     quiz build (packages, preview, library page)
 scripts/build-course.js      course build (h5p-author), adds it to the library
 serve.js                     local static server
