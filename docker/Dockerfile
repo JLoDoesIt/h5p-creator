@@ -11,6 +11,7 @@ COPY package.json package-lock.json ./
 RUN npm ci --ignore-scripts
 
 COPY index.js ./
+COPY scripts ./scripts
 COPY src ./src
 COPY vendor ./vendor
 

@@ -1,0 +1,920 @@
+{
+  "type": "H5P.InteractiveBook",
+  "title": "Create H5P activities with AI: VS Code, OpenCode and H5P skills",
+  "language": "en",
+  "license": "CC BY",
+  "licenseVersion": "4.0",
+  "authors": [
+    {
+      "name": "Ulysseus",
+      "role": "Author"
+    }
+  ],
+  "params": {
+    "showCoverPage": true,
+    "bookCover": {
+      "coverDescription": "<p>Set up VS Code, the OpenCode AI agent and the H5P skills, connect them to an OpenAI-compatible API, and build your first interactive activity from a simple request, in the Ulysseus style.</p><p><em>About 70 minutes. Windows, macOS and Linux. No prior experience with the terminal needed.</em></p>",
+      "coverMedium": {
+        "library": "H5P.Image",
+        "params": {
+          "file": {
+            "path": "media/cover-en.png",
+            "copyright": {
+              "license": "CC BY",
+              "version": "4.0",
+              "author": "Ulysseus"
+            }
+          },
+          "alt": "Cover: Create H5P activities with AI. VS Code, OpenCode, H5P skills. Ulysseus European University."
+        }
+      }
+    },
+    "chapters": [
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "1. How the pieces fit together"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>What you will be able to do</h2><p>At the end of this book you will type a request such as <em>“Create a 10-question quiz on photosynthesis for 15-year-olds, in French”</em> and get a ready-to-use <code>.h5p</code> file that you can upload to Moodle or open in a local library.</p><h3>The five pieces</h3><ul><li><strong>VS Code</strong>: the free editor where everything happens.</li><li><strong>OpenCode</strong>: an AI agent that reads files, runs commands and follows instructions. It runs inside VS Code through the OpenCode extension.</li><li><strong>An OpenAI-compatible API</strong>: the language model that does the thinking. We use the Ulysseus AI endpoint; any OpenAI-compatible service works the same way.</li><li><strong>H5P skills</strong>: instruction packs that teach the agent how to build and check H5P packages (<code>h5p-author</code> and <code>h5p-verify</code>, from the open-source H5P Toolkit by Missing Elements).</li><li><strong>The Docker library</strong>: a small local website that lists and plays your <code>.h5p</code> files.</li></ul>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "params": {
+                  "file": {
+                    "path": "media/pipeline-en.png",
+                    "copyright": {
+                      "license": "CC BY",
+                      "version": "4.0",
+                      "author": "Ulysseus"
+                    }
+                  },
+                  "alt": "1: you write a request in VS Code. 2: OpenCode sends it to the Ulysseus AI API and gets answers. 3: the agent uses the H5P skills. 4: the skills produce a .h5p file. 5: you open the file in the Docker library at localhost:8080/library."
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Why skills matter</h3><p>A language model alone can write the text of a quiz, but an <code>.h5p</code> file is a zip archive with a strict structure and bundled code libraries. The <code>h5p-author</code> skill makes the agent write a short description of the activity, then a tested tool builds the real package. <code>h5p-verify</code> then plays it in a browser to check that it works.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Who builds the .h5p file?"
+                },
+                "params": {
+                  "question": "Which piece actually assembles the <code>.h5p</code> package?",
+                  "answers": [
+                    {
+                      "text": "The <code>h5p-author</code> tool, which the agent runs following the skill",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Right. The model writes a short description; the tool builds and bundles the package."
+                      }
+                    },
+                    {
+                      "text": "The language model writes the zip file directly",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No. A model cannot reliably write a zip with the right libraries; that is why the skill delegates it to a tool."
+                      }
+                    },
+                    {
+                      "text": "VS Code",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "VS Code is only the editor where the agent runs."
+                      }
+                    },
+                    {
+                      "text": "The Docker library",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "The library only displays and plays existing files."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Any compatible API"
+                },
+                "params": {
+                  "question": "This setup only works with the Ulysseus AI endpoint.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Correct: any OpenAI-compatible endpoint works; only the address, key and model name change.",
+                    "feedbackOnWrong": "Not quite: any OpenAI-compatible endpoint works; only the address, key and model name change."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "2. The terminal: a five-minute introduction"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>What is a terminal?</h2><p>A <strong>terminal</strong> is a window where you type instructions to your computer instead of clicking. Each instruction is a <strong>command</strong>: one line of text that you send with the <strong>Enter</strong> key. The computer answers with text in the same window.</p><p>This course uses the terminal because installing and configuring developer tools is much faster this way: one copied line replaces ten screens of clicks, and you can be sure you did exactly what the course says.</p><p>Depending on the system, the terminal has different names: <strong>PowerShell</strong> or <strong>Terminal</strong> on Windows, <strong>Terminal</strong> on macOS and Linux. Inside VS Code it is simply called the <strong>terminal panel</strong>. They all work the same way for this course.</p><p><strong>You cannot break your computer</strong> by opening a terminal or by running the commands of this course. They install tools in your user account, nothing more. Copy them exactly, and never run commands from untrusted sources.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "params": {
+                  "file": {
+                    "path": "media/terminal-en.png",
+                    "copyright": {
+                      "license": "CC BY",
+                      "version": "4.0",
+                      "author": "Ulysseus"
+                    }
+                  },
+                  "alt": "A PowerShell window: the prompt PS C:\\Users\\you>, the command node -v, the answer v24.11.1, then the prompt again, which means the command has finished."
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Open a terminal</h3><p>Open the panel for your operating system.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "Windows",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ol><li>Click the <strong>Start</strong> button (or press the Windows key).</li><li>Type <strong>PowerShell</strong>.</li><li>Click <strong>Windows PowerShell</strong> (on Windows 11 it may open inside the <strong>Terminal</strong> app: that is the same thing).</li></ol><p>You do <strong>not</strong> need <em>Run as administrator</em>. Avoid the old <em>Command Prompt</em> (cmd): the commands of this course are written for PowerShell.</p><p><strong>Paste:</strong> <code>Ctrl+V</code> or a right-click.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "macOS",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ol><li>Press <code>Cmd+Space</code> to open Spotlight.</li><li>Type <strong>Terminal</strong> and press Enter.</li></ol><p>You can also find it in <em>Applications → Utilities → Terminal</em>. Its prompt ends with <code>%</code>.</p><p><strong>Paste:</strong> <code>Cmd+V</code>.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Linux",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>On most desktops (Ubuntu, Debian, Mint, Fedora), press <code>Ctrl+Alt+T</code>, or open the applications menu and search for <strong>Terminal</strong>. Its prompt usually ends with <code>$</code>.</p><p><strong>Paste:</strong> <code>Ctrl+Shift+V</code> (plain <code>Ctrl+V</code> does not work in most Linux terminals).</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Inside VS Code (all systems, once VS Code is installed)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Menu <em>Terminal → New Terminal</em>, or press <code>Ctrl+`</code> (the key left of 1; on macOS also <code>Ctrl+`</code>). A panel opens at the bottom of the window. On Windows it runs PowerShell, on macOS and Linux the usual terminal. This is where you will run most commands of this course.</p><p><strong>Paste:</strong> <code>Ctrl+V</code> on Windows, <code>Cmd+V</code> on macOS, <code>Ctrl+Shift+V</code> on Linux.</p>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Run a command, step by step</h3><ol><li>In this course, a command is shown in a grey box, like this:<pre><code>node -v</code></pre></li><li>Select the text in the box and copy it (<code>Ctrl+C</code>, or <code>Cmd+C</code> on macOS).</li><li>Click in the terminal and paste it.</li><li>Press <strong>Enter</strong>.</li><li>Wait until the <strong>prompt</strong> (the line ending with <code>&gt;</code>, <code>%</code> or <code>$</code>) comes back: the command has finished.</li></ol><p>When a box holds several lines, run them one at a time, in order.</p><h3>Five things worth knowing</h3><ul><li><strong>No message often means success.</strong> Many commands print nothing when everything went well.</li><li><strong>Read the last lines.</strong> If something went wrong, the explanation is usually at the end, with words like <em>error</em> or <em>not found</em>.</li><li><strong>Stop a command</strong> that hangs or that you started by mistake with <code>Ctrl+C</code> (also on macOS).</li><li><strong>Arrow up</strong> brings back the previous command, so you can run it again.</li><li><strong>Replace the parts in capitals.</strong> When a command contains a placeholder such as <code>YOUR_API_KEY</code>, replace it with your own value before pressing Enter, and keep the quotes around it.</li></ul><h3>Words you will meet</h3><ul><li><strong>Home folder</strong>: your personal folder (<code>C:\\Users\\yourname</code> on Windows, <code>/Users/yourname</code> on macOS, <code>/home/yourname</code> on Linux). Commands write it as <code>~</code> or <code>$HOME</code>.</li><li><strong>Install globally</strong> (<code>-g</code>, <code>--global</code>): make a tool available everywhere on your computer, not only in one folder.</li><li><strong>Environment variable</strong>: a named value your computer remembers and gives to programs, such as your API key in chapter 5.</li></ul>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Is it finished?"
+                },
+                "params": {
+                  "question": "You ran a command. How do you know it has finished?",
+                  "answers": [
+                    {
+                      "text": "The prompt (the line ending with <code>&gt;</code>, <code>%</code> or <code>$</code>) is back",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes: the prompt means the terminal is ready for the next command."
+                      }
+                    },
+                    {
+                      "text": "A “success” message always appears",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: many commands print nothing at all when they succeed."
+                      }
+                    },
+                    {
+                      "text": "The terminal window closes",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: the window stays open, ready for the next command."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Paste on Linux"
+                },
+                "params": {
+                  "question": "In most Linux terminals, you paste with Ctrl+Shift+V.",
+                  "correct": "true",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: plain Ctrl+V does not paste in most Linux terminals.",
+                    "feedbackOnWrong": "It is true: plain Ctrl+V does not paste in most Linux terminals; use Ctrl+Shift+V."
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Open a terminal"
+                },
+                "params": {
+                  "taskDescription": "Drag the right action to each system.",
+                  "textField": "Windows: *Start, then type PowerShell*\nmacOS: *Cmd+Space, then type Terminal*\nLinux: *Ctrl+Alt+T*\nVS Code: *Terminal → New Terminal*",
+                  "distractors": "*Run as administrator* *Open a web browser*"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "3. Install the prerequisites"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Four tools to install once, plus a test engine</h2><ul><li><strong>VS Code</strong>: the editor.</li><li><strong>Node.js 22.20 or later</strong> (the current LTS version is fine): runs the OpenCode, skills and H5P tools.</li><li><strong>Git</strong>: downloads the skills and the library project.</li><li><strong>Docker</strong>: runs the local H5P library.</li></ul><p>Keep your usual browser, Firefox included, for everything you read and click. The H5P test tool needs a separate, invisible browser engine; you install it at the end of this chapter.</p><p>Open the panel for your operating system.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "Windows",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ol><li><strong>VS Code</strong>: download the <em>User Installer</em> from code.visualstudio.com. During setup, tick <em>Add to PATH</em>.</li><li><strong>Node.js</strong>: download the <em>LTS</em> installer (.msi) from nodejs.org and keep the default options.</li><li><strong>Git</strong>: download <em>Git for Windows</em> from git-scm.com and keep the default options.</li><li><strong>Docker Desktop</strong>: download it from docker.com and keep the <em>WSL 2</em> option. Restart when asked, then start Docker Desktop once and accept the terms.</li></ol><p>You can also install everything from PowerShell with winget:</p><pre><code>winget install Microsoft.VisualStudioCode\nwinget install OpenJS.NodeJS.LTS\nwinget install Git.Git\nwinget install Docker.DockerDesktop</code></pre>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "macOS",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ol><li><strong>VS Code</strong>: download it from code.visualstudio.com and move it to <em>Applications</em>. Open it, press <code>Cmd+Shift+P</code> and run <em>Shell Command: Install 'code' command in PATH</em>.</li><li><strong>Node.js</strong>: download the <em>LTS</em> installer (.pkg) from nodejs.org.</li><li><strong>Git</strong>: in Terminal, run <code>xcode-select --install</code> and accept.</li><li><strong>Docker Desktop</strong>: download the version for your chip (Apple silicon or Intel) from docker.com, open it once and accept the terms.</li></ol><p>With Homebrew:</p><pre><code>brew install --cask visual-studio-code docker\nbrew install node git</code></pre>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Linux (Ubuntu / Debian)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ol><li><strong>VS Code</strong>: install the .deb from code.visualstudio.com, or <code>sudo snap install code --classic</code>.</li><li><strong>Node.js</strong>: distribution packages are often too old. Use nvm (instructions at github.com/nvm-sh/nvm), then:<pre><code>nvm install --lts</code></pre></li><li><strong>Git</strong>: <code>sudo apt install git</code></li><li><strong>Docker Engine</strong> with the Compose plugin: follow docs.docker.com/engine/install, then let your user run Docker:<pre><code>sudo usermod -aG docker $USER</code></pre>Log out and back in.</li></ol>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Check your installation</h3><p>Open a <strong>new</strong> terminal (in VS Code: <em>Terminal → New Terminal</em>) and run:</p><pre><code>node -v\ngit --version\ndocker compose version</code></pre><p>Each command must print a version. <code>node -v</code> must show <code>v22.20</code> or higher. If a command is “not found”, close and reopen VS Code so it picks up the new installation.</p><h3>Install the test engine</h3><p><code>h5p-verify</code> checks each activity by playing it in a hidden Chromium engine. Install the open-source one once, in the same terminal:</p><pre><code>npx playwright install chromium</code></pre><p>It takes about 150 MB, has no Google account, sync or browser window, and only the test tool uses it. Your everyday browser stays Firefox, Safari or whatever you prefer.</p><p><em>Already have Chrome or Edge?</em> The tool uses them automatically and you can skip this step.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Node version"
+                },
+                "params": {
+                  "question": "<code>node -v</code> prints <code>v18.20.8</code>. This is fine for this course.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: you need Node.js 22.20 or later. Install the current LTS version.",
+                    "feedbackOnWrong": "Node 18 is too old: the skills installer and the H5P tools need 22.20 or later."
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "What is the test engine for?"
+                },
+                "params": {
+                  "question": "Why do you install a Chromium test engine?",
+                  "answers": [
+                    {
+                      "text": "<code>h5p-verify</code> uses it, invisibly, to play and test each activity",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes: it opens the package in a hidden engine and checks that it starts and displays."
+                      }
+                    },
+                    {
+                      "text": "You must replace Firefox with it for daily browsing",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: keep your usual browser. The engine has no window and only the test tool uses it."
+                      }
+                    },
+                    {
+                      "text": "To log in to the AI API",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: the API uses a key stored on your computer."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "4. Install OpenCode and its VS Code extension"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>The OpenCode agent</h2><p>OpenCode has two parts: the <strong>command-line program</strong> (the agent itself) and the <strong>VS Code extension</strong>, which opens it beside your files with one shortcut.</p><h3>Step 1: install the program</h3><p>In a VS Code terminal, on any operating system:</p><pre><code>npm install -g @opencode/cli</code></pre><p>Then check it:</p><pre><code>opencode --version</code></pre><p>It should print <code>v2.x</code>. On macOS and Linux, if <code>npm install -g</code> fails with a permission error, use the official script instead:</p><pre><code>curl -fsSL https://opencode.ai/v2/install | bash</code></pre><h3>Step 2: install the extension</h3><ol><li>In VS Code, open the <strong>Extensions</strong> view (<code>Ctrl+Shift+X</code>, or <code>Cmd+Shift+X</code> on macOS).</li><li>Search for <strong>OpenCode</strong> and click <strong>Install</strong>.</li><li>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code> on macOS): OpenCode opens in a split terminal.</li></ol><p><code>Ctrl+Shift+Esc</code> (<code>Cmd+Shift+Esc</code>) starts a new session. You can also type <code>opencode</code> in any terminal.</p><p><strong>Note:</strong> OpenCode is not useful yet: it does not know which AI model to use. That is the next chapter.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Open OpenCode"
+                },
+                "params": {
+                  "question": "The extension is installed. How do you open OpenCode next to your files?",
+                  "answers": [
+                    {
+                      "text": "<code>Ctrl+Esc</code> (<code>Cmd+Esc</code> on macOS)",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes, or type <code>opencode</code> in the terminal."
+                      }
+                    },
+                    {
+                      "text": "Double-click the <code>.h5p</code> file",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: that does not start the agent."
+                      }
+                    },
+                    {
+                      "text": "Open opencode.ai in the browser",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "No: the agent runs locally, in VS Code."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Extension alone"
+                },
+                "params": {
+                  "question": "Installing the VS Code extension alone is enough; the <code>opencode</code> program is not needed.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: the extension launches the opencode program, so both are needed.",
+                    "feedbackOnWrong": "The extension only launches the opencode program: install both."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "5. Connect an OpenAI-compatible API"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Tell OpenCode which model to use</h2><p>You need three pieces of information from your AI provider:</p><ul><li>the <strong>address</strong> of the API, ending with <code>/v1</code>: <code>https://ai.ulysseus.eu/api/v1</code></li><li>the <strong>model ID</strong>: <code>UNICA-qwen-3.8-27b</code></li><li>your personal <strong>API key</strong>, a long secret string. Get it from your provider; treat it like a password.</li></ul><h3>Step 1: store your key in an environment variable</h3><p>This keeps the key out of configuration files you might share. Replace <code>YOUR_API_KEY</code> with your key.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "Windows (PowerShell)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<pre><code>setx ULYSSEUS_API_KEY \"YOUR_API_KEY\"</code></pre><p>Then <strong>close VS Code completely</strong> and reopen it: only new windows see the variable.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "macOS (zsh)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<pre><code>echo 'export ULYSSEUS_API_KEY=\"YOUR_API_KEY\"' &gt;&gt; ~/.zshrc</code></pre><p>Then quit VS Code (<code>Cmd+Q</code>) and reopen it.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Linux (bash)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<pre><code>echo 'export ULYSSEUS_API_KEY=\"YOUR_API_KEY\"' &gt;&gt; ~/.bashrc</code></pre><p>Then close VS Code and reopen it.</p>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Step 2: create the configuration file</h3><p>OpenCode reads its global settings from <code>opencode.jsonc</code> in the folder <code>.config/opencode</code> of your home directory. Create and open it from a VS Code terminal:</p><p><strong>Windows (PowerShell)</strong></p><pre><code>mkdir \"$HOME\\.config\\opencode\" -Force\ncode \"$HOME\\.config\\opencode\\opencode.jsonc\"</code></pre><p><strong>macOS / Linux</strong></p><pre><code>mkdir -p ~/.config/opencode\ncode ~/.config/opencode/opencode.jsonc</code></pre><p>Paste this content and save:</p><pre><code>{\n  \"$schema\": \"https://opencode.ai/config.json\",\n  \"model\": \"ulysseus/UNICA-qwen-3.8-27b\",\n  \"providers\": {\n    \"ulysseus\": {\n      \"name\": \"Ulysseus AI\",\n      \"env\": [\"ULYSSEUS_API_KEY\"],\n      \"package\": \"@opencode/ai/providers/openai-compatible\",\n      \"settings\": { \"baseURL\": \"https://ai.ulysseus.eu/api/v1\" },\n      \"models\": {\n        \"UNICA-qwen-3.8-27b\": { \"name\": \"UNICA Qwen 3.8 27B\" }\n      }\n    }\n  }\n}</code></pre><p>Using another provider? Change the provider ID, the address, the variable name and the model ID; keep the structure.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Image",
+                "params": {
+                  "file": {
+                    "path": "media/config-en.png",
+                    "copyright": {
+                      "license": "CC BY",
+                      "version": "4.0",
+                      "author": "Ulysseus"
+                    }
+                  },
+                  "alt": "Annotated configuration: model = provider ID/model ID; ulysseus = provider ID; env = variable holding your key; package = OpenAI-compatible protocol; baseURL = address ending with /v1; model ID as the provider names it."
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Step 3: test it</h3><p>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code>) to open OpenCode. Type <code>/models</code> and check that <em>UNICA Qwen 3.8 27B</em> is selected, then write <em>Hello, which model are you?</em> An answer means the connection works.</p><h3>Simpler but less safe: key in the file</h3><p>If environment variables cause trouble, you can replace the <code>\"env\"</code> line and put the key in <code>settings</code>:</p><pre><code>\"settings\": {\n  \"baseURL\": \"https://ai.ulysseus.eu/api/v1\",\n  \"apiKey\": \"YOUR_API_KEY\"\n},</code></pre><p><strong>Warning:</strong> the key is then readable in the file. Never share this file, never put it in a Git repository, and never paste it in a screenshot.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Complete the configuration"
+                },
+                "params": {
+                  "taskDescription": "Drag each value to the right setting.",
+                  "textField": "\"model\": *ulysseus/UNICA-qwen-3.8-27b*\n\"env\": *ULYSSEUS_API_KEY*\n\"package\": *@opencode/ai/providers/openai-compatible*\n\"baseURL\": *https&#58;//ai.ulysseus.eu/api/v1*",
+                  "distractors": "*https&#58;//ai.ulysseus.eu* *YOUR_API_KEY*"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "Where does the key go?"
+                },
+                "params": {
+                  "question": "Which way of providing the API key is recommended in this course?",
+                  "answers": [
+                    {
+                      "text": "An environment variable named in <code>\"env\"</code>",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes: the configuration file then contains no secret and can be shared."
+                      }
+                    },
+                    {
+                      "text": "Directly in the configuration file",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "It works, but only as a fallback: anyone who sees the file sees your key."
+                      }
+                    },
+                    {
+                      "text": "In the request you type to the agent",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Never: the key would be sent to the model and kept in the conversation history."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "6. Install the H5P skills"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Teach the agent H5P</h2><p>Skills are folders of instructions that the agent reads when a task matches them. Install two skills from the open-source H5P Toolkit (github.com/missing-elements/h5p-toolkit):</p><ul><li><code>h5p-author</code>: creates or changes <code>.h5p</code> activities (quizzes, interactive books, drag the words, flash cards and about 30 other types).</li><li><code>h5p-verify</code>: plays a package in a hidden browser to check that it works.</li></ul><p>In a VS Code terminal, on any operating system:</p><pre><code>npx skills add missing-elements/h5p-toolkit --skill h5p-author h5p-verify --agent opencode --global</code></pre><p>Answer <em>yes</em> if <code>npx</code> asks to install the <code>skills</code> package. <code>--global</code> installs the skills for all your projects, in <code>~/.config/opencode/skills/</code>.</p><h3>Check</h3><pre><code>npx skills list --global</code></pre><p>You should see <code>h5p-author</code> and <code>h5p-verify</code>. Then open a <strong>new</strong> OpenCode session (<code>Ctrl+Shift+Esc</code>) and ask: <em>Which skills do you have?</em></p><h3>Optional: preview H5P files in VS Code</h3><p>The <strong>H5P Preview</strong> extension (by Missing Elements, in the Extensions view) opens a <code>.h5p</code> file directly in VS Code.</p><p>To get new versions of the skills later:</p><pre><code>npx skills update --global</code></pre>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "Setup order"
+                },
+                "params": {
+                  "taskDescription": "Put the setup steps in the right order. Drag each step to its number.",
+                  "textField": "1. *Install VS Code, Node.js, Git, Docker and the test engine.*\n2. *Install the opencode program and the OpenCode extension.*\n3. *Store your API key in an environment variable.*\n4. *Write opencode.jsonc with the provider and model.*\n5. *Install the h5p-author and h5p-verify skills.*\n6. *Clone h5p-creator, open it and ask for an activity.*"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Global install"
+                },
+                "params": {
+                  "question": "With <code>--global</code>, the skills are available in every folder you open with OpenCode.",
+                  "correct": "true",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: they are installed in your user folder, not in one project.",
+                    "feedbackOnWrong": "They are: --global installs them in your user folder, for all projects."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "7. Build your own activity"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Your first activity</h2><h3>Step 1: get the h5p-creator project (once)</h3><p>This project holds the Ulysseus design essentials and the local H5P library. Work inside it: the agent then applies the Ulysseus style automatically. In a VS Code terminal, go to the folder where you keep your work and run:</p><pre><code>git clone https://github.com/JLoDoesIt/h5p-creator.git</code></pre><p>Open the new <code>h5p-creator</code> folder in VS Code (<em>File → Open Folder</em>).</p><h3>Step 2: ask for an activity</h3><p>Press <code>Ctrl+Esc</code> (<code>Cmd+Esc</code>) to open OpenCode, copy the template below, fill in the brackets and send it.</p><h3>Request template</h3><pre><code>Using the h5p-author skill, create an H5P activity for\n[level, e.g. first-year bachelor students] on [topic].\nLanguage: [English / French / Italian / German].\nType: [quiz / drag the words / flash cards / interactive book /\n       ask me which type fits].\n[Number] questions, each with feedback that explains the answer.\nBase the content on these notes:\n[paste your lesson notes, key facts or learning objectives]\nSave it as library/[name].h5p and verify it.</code></pre><h3>What happens next</h3><ul><li>The agent may ask which content type you want: answer in plain words.</li><li>OpenCode asks your permission before running commands such as <code>npx @missing-elements/h5p-author</code>. Read the command and allow it.</li><li>When it has finished, you get a <code>.h5p</code> file in <code>library/</code>, a <code>.source.json</code> file (the editable description) and a screenshot of the test.</li></ul><h3>The Ulysseus style, built in</h3><p>The project contains <code>brand/ulysseus/BRAND.md</code> (colours, fonts, voice, logo rules) and a project skill, <code>ulysseus-h5p-style</code>, that the agent follows: Dark Blue <code>#312a63</code> as the main colour, Coral accents, British English, no emoji, Ulysseus as author under CC BY 4.0. Open <code>BRAND.md</code> to see the essentials yourself.</p><h3>Improve it in conversation</h3><ul><li><em>“Question 3 is ambiguous; rewrite it.”</em></li><li><em>“Add three harder questions at the end.”</em></li><li><em>“Make a French version of this activity.”</em></li><li><em>“Turn this quiz into an interactive book with a short explanation before each question.”</em></li></ul>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "Tips for working with a mid-size model",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<ul><li><strong>Give it the content.</strong> Paste your notes: the model then rewrites your facts instead of inventing them.</li><li><strong>Check every fact.</strong> You are the teacher: read every question and every answer before using it with students.</li><li><strong>One change at a time.</strong> Short, precise requests work better than long lists.</li><li><strong>Name the skill.</strong> Start with <em>Using the h5p-author skill</em>. If the agent tries to write the zip itself, stop it and remind it to use the skill.</li><li><strong>Start a new session</strong> (<code>Ctrl+Shift+Esc</code>) for a new activity: a long conversation makes the model slower and less precise.</li></ul>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.MultiChoice",
+                "metadata": {
+                  "title": "A good request"
+                },
+                "params": {
+                  "question": "Which request is most likely to give a correct, usable activity?",
+                  "answers": [
+                    {
+                      "text": "<em>Using the h5p-author skill, create a 6-question quiz in English for 12-year-olds on the water cycle, based on these notes: [notes]. Save it as library/water-cycle.h5p and verify it.</em>",
+                      "correct": true,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Yes: skill, type, audience, language, source content, file name and verification."
+                      }
+                    },
+                    {
+                      "text": "<em>Make me something about water.</em>",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "Too vague: no type, audience, language or content."
+                      }
+                    },
+                    {
+                      "text": "<em>Write the content.json and h5p.json of a quiz and zip them.</em>",
+                      "correct": false,
+                      "tipsAndFeedback": {
+                        "chosenFeedback": "This bypasses the skill: the package would have no libraries and nothing would check it."
+                      }
+                    }
+                  ],
+                  "behaviour": {
+                    "type": "single"
+                  }
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "Checking content"
+                },
+                "params": {
+                  "question": "If <code>h5p-verify</code> passes, the content of the questions is guaranteed to be correct.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: verification only proves the activity starts and displays. Checking the facts is your job.",
+                    "feedbackOnWrong": "No: verification only proves the activity starts and displays. Checking the facts is your job."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "8. See your activity in the library"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>Run the local H5P library</h2><p>The <em>h5p-creator</em> project you cloned in chapter 7 contains a small website, run by Docker, that lists and plays every <code>.h5p</code> file in its <code>library</code> folder. Make sure Docker Desktop is running (Windows, macOS).</p><h3>Step 1: start it</h3><p>In a VS Code terminal opened in the <code>h5p-creator</code> folder:</p><pre><code>docker compose up --build -d</code></pre><p>The first start takes a few minutes. Then open <code>http://localhost:8080/library/</code> in your browser.</p><h3>Step 2: show new activities</h3><p>Your activity is already in <code>library/</code> if you asked the agent to save it there; otherwise copy the <code>.h5p</code> file into that folder. Then restart the container so it reads the folder again:</p><pre><code>docker compose restart</code></pre><p>Reload <code>http://localhost:8080/library/</code>: your activity is in the list. Click it to play it.</p><h3>Good to know</h3><ul><li>The folder is read only at start-up: restart after each new or removed file.</li><li>Port 8080 already used? Start with another port: <code>H5P_PORT=9090 docker compose up -d</code> (macOS/Linux) or <code>$env:H5P_PORT=9090; docker compose up -d</code> (PowerShell).</li><li>Stop the library with <code>docker compose down</code>.</li><li>The same <code>.h5p</code> file can be uploaded to Moodle 4.5 or later (content bank or H5P activity): it contains all its libraries.</li></ul>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.DragText",
+                "metadata": {
+                  "title": "From file to library"
+                },
+                "params": {
+                  "taskDescription": "Put the steps in order to see a new activity in the library. Drag each step to its number.",
+                  "textField": "1. *Clone the h5p-creator project and open it in VS Code.*\n2. *Ask OpenCode to save the activity in library/.*\n3. *docker compose up --build -d*\n4. *docker compose restart*\n5. *Open http&#58;//localhost&#58;8080/library/*"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.TrueFalse",
+                "metadata": {
+                  "title": "New file"
+                },
+                "params": {
+                  "question": "A file added to <code>library</code> appears without restarting the container.",
+                  "correct": "false",
+                  "behaviour": {
+                    "feedbackOnCorrect": "Right: the folder is scanned at start-up, so run docker compose restart.",
+                    "feedbackOnWrong": "The folder is scanned only at start-up: run docker compose restart."
+                  }
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "library": "H5P.Column",
+        "metadata": {
+          "title": "9. Troubleshooting"
+        },
+        "params": {
+          "content": [
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h2>When something goes wrong</h2><p>Open the panel that matches the message you see.</p>"
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.Accordion",
+                "params": {
+                  "panels": [
+                    {
+                      "title": "“command not found” (node, npm, opencode, git, docker)",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Close VS Code completely and reopen it, so the terminal sees newly installed programs. On Windows, check that the installer added the program to PATH. On macOS, run <em>Shell Command: Install 'code' command in PATH</em> for the <code>code</code> command.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Node version too old / “requires Node 22”",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Run <code>node -v</code>. If it is lower than 22.20, install the current LTS version from nodejs.org (or <code>nvm install --lts</code> on Linux), then open a new terminal.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "401 Unauthorized / invalid API key",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>The key is missing or wrong. Check that the variable exists in a <strong>new</strong> terminal:</p><pre><code>echo $env:ULYSSEUS_API_KEY   # Windows PowerShell\necho $ULYSSEUS_API_KEY       # macOS / Linux</code></pre><p>If it prints nothing, set it again (chapter 5) and restart VS Code. Check that the name in <code>\"env\"</code> is exactly the same, and that the key has no extra spaces.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "404 Not Found / model not found",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Check that <code>baseURL</code> ends with <code>/v1</code> (<code>https://ai.ulysseus.eu/api/v1</code>), and that the model ID is written exactly as the provider names it, including capitals: <code>UNICA-qwen-3.8-27b</code>. The top-level <code>\"model\"</code> must be <code>provider ID/model ID</code>.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "OpenCode ignores my configuration",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Check the file location: <code>~/.config/opencode/opencode.jsonc</code> (on Windows, <code>C:\\Users\\you\\.config\\opencode\\opencode.jsonc</code>). Check that the JSON is valid: VS Code underlines errors in red. Check that the key is <code>\"providers\"</code> (OpenCode 2). Restart OpenCode after each change.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "The agent does not use the H5P skills",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Run <code>npx skills list --global</code>. If the skills are missing, install them again (chapter 6). Start a <strong>new</strong> OpenCode session, and begin your request with <em>Using the h5p-author skill</em>.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "h5p-verify fails or “No browser could be started”",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Install the test engine once: <code>npx playwright install chromium</code> (or install Chrome or Edge, which are found automatically). If verification fails on the content, ask the agent to read the report and fix the source, not to remove the part that fails.</p><p>A warning <em>video not checked … no H.264</em> only means the open-source engine cannot play that video format: the activity itself is fine. Watch the video once in your usual browser.</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Docker: “Cannot connect to the Docker daemon” or port already in use",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Start Docker Desktop and wait until it says <em>running</em>. On Linux, check that you added your user to the <code>docker</code> group and logged in again. If port 8080 is taken, use another one with <code>H5P_PORT</code> (chapter 8).</p>"
+                        }
+                      }
+                    },
+                    {
+                      "title": "My activity does not appear or does not play in the library",
+                      "content": {
+                        "library": "H5P.AdvancedText",
+                        "params": {
+                          "text": "<p>Run <code>docker compose restart</code> after adding the file. Check that the file ends with <code>.h5p</code> and is directly in the <code>library</code> folder. Packages exported from some websites lack their libraries: re-export them with libraries included, or rebuild them with the <code>h5p-author</code> skill.</p>"
+                        }
+                      }
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "content": {
+                "library": "H5P.AdvancedText",
+                "params": {
+                  "text": "<h3>Still stuck?</h3><p>Ask OpenCode itself: paste the exact error message and write <em>Explain this error and how to fix it</em>. Never paste your API key.</p>"
+                }
+              }
+            }
+          ]
+        }
+      }
+    ],
+    "behaviour": {
+      "baseColor": "#312a63"
+    }
+  }
+}
